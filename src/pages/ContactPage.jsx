@@ -1,0 +1,317 @@
+import React, { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
+import { personalInfo } from "../constants";
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, ArrowUpRight, MessageSquare, ExternalLink } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "../components/SocialIcons";
+
+const ContactPage = () => {
+  const formRef = useRef();
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState({ type: "", message: "" });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.message) {
+      setStatus({
+        type: "error",
+        message: "Please fill in all required fields (Name, Email, Message).",
+      });
+      return;
+    }
+
+    setLoading(true);
+    setStatus({ type: "", message: "" });
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_2ks6e6j";
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_hdc7f69";
+    const autoReplyTemplateId = import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "cDto7HCJE_lR5lZIG";
+
+    // 1. Send notification email to Kunal
+    emailjs
+      .send(
+        serviceId,
+        templateId,
+        {
+          name: form.name,
+          from_name: form.name,
+          to_name: "Kunal Sharma",
+          email: form.email,
+          from_email: form.email,
+          to_email: "Kunaldigitalconnect@gmail.com",
+          reply_to: form.email,
+          subject: form.subject || "Portfolio Contact Inquiry",
+          message: form.message,
+        },
+        publicKey
+      )
+      .then(
+        (response) => {
+          // 2. Automated confirmation email to the visitor
+          if (autoReplyTemplateId) {
+            emailjs.send(
+              serviceId,
+              autoReplyTemplateId,
+              {
+                name: form.name,
+                to_name: form.name,
+                from_name: "Kunal Sharma",
+                email: form.email,
+                to_email: form.email,
+                from_email: "Kunaldigitalconnect@gmail.com",
+                reply_to: "Kunaldigitalconnect@gmail.com",
+                subject: form.subject || "Portfolio Contact Inquiry",
+                message: form.message,
+              },
+              publicKey
+            ).catch((err) => console.warn("Auto-reply transmission error:", err));
+          }
+
+          setLoading(false);
+          setStatus({
+            type: "success",
+            message: "Thank you! Your message has been sent successfully. I will get back to you promptly.",
+          });
+          setForm({ name: "", email: "", subject: "", message: "" });
+        },
+        (error) => {
+          setLoading(false);
+          console.error("EmailJS Error:", error);
+          const errorDetails = error?.text || error?.message || "Unknown error";
+          setStatus({
+            type: "error",
+            message: `EmailJS response: ${errorDetails}. Please ensure template is saved or click 'Send via Mail' to send directly.`,
+          });
+        }
+      );
+  };
+
+  const mailtoLink = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
+    form.subject || "Portfolio Inquiry from " + (form.name || "Client")
+  )}&body=${encodeURIComponent(
+    `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
+  )}`;
+
+  return (
+    <div className='relative z-0 bg-[#08090E] min-h-screen pt-28 pb-20'>
+      <div className='max-w-7xl mx-auto px-6 sm:px-12 space-y-16'>
+        {/* Header */}
+        <div className='max-w-3xl space-y-4'>
+          <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-semibold uppercase tracking-wider'>
+            <MessageSquare className='w-3.5 h-3.5' />
+            <span>Initiate Contact</span>
+          </div>
+          <h1 className='text-3xl sm:text-6xl font-black text-white tracking-tight leading-tight'>
+            Have a problem <span className='text-emerald-gradient'>worth building</span>?
+          </h1>
+          <p className='text-secondary text-base sm:text-xl leading-relaxed'>
+            I'm interested in software engineering opportunities, intelligent systems, full-stack products and security-conscious engineering.
+          </p>
+        </div>
+
+        {/* Primary Contact Options Grid */}
+        <div className='grid grid-cols-1 sm:grid-cols-3 gap-5'>
+          <a
+            href={`mailto:${personalInfo.email}`}
+            className='p-6 rounded-2xl obsidian-card border border-white/10 hover:border-emerald-500 transition-all flex flex-col justify-between group'
+          >
+            <div>
+              <div className='w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-105 transition-transform'>
+                <Mail className='w-5 h-5' />
+              </div>
+              <span className='text-xs font-mono text-gray-500 uppercase tracking-wider'>Email</span>
+              <h3 className='text-base font-bold text-white group-hover:text-emerald-400 transition-colors mt-0.5 truncate'>
+                {personalInfo.email}
+              </h3>
+            </div>
+            <span className='text-xs font-mono text-emerald-400 mt-4 inline-flex items-center gap-1'>
+              Email Me <ArrowUpRight className='w-3.5 h-3.5' />
+            </span>
+          </a>
+
+          <a
+            href={personalInfo.linkedin}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='p-6 rounded-2xl obsidian-card border border-white/10 hover:border-blue-500 transition-all flex flex-col justify-between group'
+          >
+            <div>
+              <div className='w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-400 mb-4 group-hover:scale-105 transition-transform'>
+                <LinkedinIcon className='w-5 h-5' />
+              </div>
+              <span className='text-xs font-mono text-gray-500 uppercase tracking-wider'>Professional</span>
+              <h3 className='text-base font-bold text-white group-hover:text-blue-400 transition-colors mt-0.5'>
+                LinkedIn Profile
+              </h3>
+            </div>
+            <span className='text-xs font-mono text-blue-400 mt-4 inline-flex items-center gap-1'>
+              Connect ↗
+            </span>
+          </a>
+
+          <a
+            href={personalInfo.github}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='p-6 rounded-2xl obsidian-card border border-white/10 hover:border-purple-500 transition-all flex flex-col justify-between group'
+          >
+            <div>
+              <div className='w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-105 transition-transform'>
+                <GithubIcon className='w-5 h-5' />
+              </div>
+              <span className='text-xs font-mono text-gray-500 uppercase tracking-wider'>Code Repositories</span>
+              <h3 className='text-base font-bold text-white group-hover:text-purple-400 transition-colors mt-0.5'>
+                @Kunalconnects
+              </h3>
+            </div>
+            <span className='text-xs font-mono text-purple-400 mt-4 inline-flex items-center gap-1'>
+              View Repositories ↗
+            </span>
+          </a>
+        </div>
+
+        {/* Contact Form Container */}
+        <div className='max-w-3xl p-8 sm:p-12 rounded-3xl obsidian-card border border-white/15 space-y-6'>
+          <div>
+            <h2 className='text-2xl font-bold text-white'>Send a direct message</h2>
+            <p className='text-secondary text-sm mt-1'>
+              Fill out the form below to dispatch an automated email via EmailJS or send directly via your mail client.
+            </p>
+          </div>
+
+          {status.message && (
+            <div
+              className={`p-4 rounded-xl flex items-start justify-between gap-3 text-xs sm:text-sm ${
+                status.type === "success"
+                  ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
+                  : "bg-amber-500/10 border border-amber-500/30 text-amber-300"
+              }`}
+            >
+              <div className='flex items-start gap-2.5'>
+                {status.type === "success" ? (
+                  <CheckCircle2 className='w-4 h-4 mt-0.5 shrink-0' />
+                ) : (
+                  <AlertCircle className='w-4 h-4 mt-0.5 shrink-0' />
+                )}
+                <span>{status.message}</span>
+              </div>
+
+              {status.type === "error" && (
+                <a
+                  href={mailtoLink}
+                  className='px-3 py-1 rounded bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 font-semibold shrink-0 text-xs flex items-center gap-1'
+                >
+                  <span>Send via Mail</span>
+                  <ExternalLink className='w-3 h-3' />
+                </a>
+              )}
+            </div>
+          )}
+
+          <form ref={formRef} onSubmit={handleSubmit} className='space-y-4'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+              <div>
+                <label className='block text-xs font-mono text-gray-400 uppercase tracking-wider mb-2'>
+                  Your Name *
+                </label>
+                <input
+                  type='text'
+                  name='name'
+                  value={form.name}
+                  onChange={handleChange}
+                  placeholder='Name'
+                  required
+                  className='w-full bg-[#06070B] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors'
+                />
+              </div>
+
+              <div>
+                <label className='block text-xs font-mono text-gray-400 uppercase tracking-wider mb-2'>
+                  Your Email *
+                </label>
+                <input
+                  type='email'
+                  name='email'
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder='email@domain.com'
+                  required
+                  className='w-full bg-[#06070B] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors'
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className='block text-xs font-mono text-gray-400 uppercase tracking-wider mb-2'>
+                Subject
+              </label>
+              <input
+                type='text'
+                name='subject'
+                value={form.subject}
+                onChange={handleChange}
+                placeholder='Software Engineering Role / Architecture Collaboration'
+                className='w-full bg-[#06070B] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors'
+              />
+            </div>
+
+            <div>
+              <label className='block text-xs font-mono text-gray-400 uppercase tracking-wider mb-2'>
+                Message *
+              </label>
+              <textarea
+                rows={5}
+                name='message'
+                value={form.message}
+                onChange={handleChange}
+                placeholder='Tell me about the engineering challenge or opportunity...'
+                required
+                className='w-full bg-[#06070B] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors resize-none'
+              />
+            </div>
+
+            <div className='flex flex-wrap items-center gap-3 pt-2'>
+              <button
+                type='submit'
+                disabled={loading}
+                className='px-8 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-bold text-sm flex items-center gap-2 shadow-emerald-sm transition-all disabled:opacity-50'
+              >
+                {loading ? (
+                  <span>Sending via EmailJS...</span>
+                ) : (
+                  <>
+                    <Send className='w-4 h-4' />
+                    <span>Send Message</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href={mailtoLink}
+                className='px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 text-xs sm:text-sm font-mono transition-colors flex items-center gap-1.5'
+              >
+                <span>Direct Mail Client</span>
+                <ArrowUpRight className='w-3.5 h-3.5' />
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ContactPage;

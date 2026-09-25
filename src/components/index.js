@@ -1,27 +1,43 @@
-import { EarthCanvas, BallCanvas, ComputersCanvas, StarsCanvas } from './canvas';
 import Hero from "./Hero";
 import Navbar from "./Navbar";
-import About from "./About";
-import Tech from "./Tech";
-import Experience from "./Experience";
-import Works from "./Works";
-import Feedbacks from "./Feedbacks";
-import Contact from "./Contact";
-import CanvasLoader from "./Loader";
-
+import Footer from "./Footer";
+import ScrollToTop from "./ScrollToTop";
+import EngineeringVisualizer from "./EngineeringVisualizer";
+import WhatIBuild from "./WhatIBuild";
+import EngineeringEvolution from "./EngineeringEvolution";
+import SelectedWork from "./SelectedWork";
+import ProjectGallery from "./ProjectGallery";
+import ArchitectureLab from "./ArchitectureLab";
+import EngineeringPrinciples from "./EngineeringPrinciples";
+import HowIThink from "./HowIThink";
+import AiNativeWorkflow from "./AiNativeWorkflow";
+import CapabilityMap from "./CapabilityMap";
+import ProjectCaseStudyModal from "./ProjectCaseStudyModal";
+import BlogCard from "./BlogCard";
+import { GithubIcon, LinkedinIcon } from "./SocialIcons";
+import { StarsCanvas, ComputersCanvas, EarthCanvas, BallCanvas } from "./canvas";
 
 export {
   Hero,
   Navbar,
-  About,
-  Tech,
-  Experience,
-  Works,
-  Feedbacks,
-  Contact,
-  CanvasLoader,
-  EarthCanvas, 
-  BallCanvas, 
-  ComputersCanvas, 
-  StarsCanvas
+  Footer,
+  ScrollToTop,
+  EngineeringVisualizer,
+  WhatIBuild,
+  EngineeringEvolution,
+  SelectedWork,
+  ProjectGallery,
+  ArchitectureLab,
+  EngineeringPrinciples,
+  HowIThink,
+  AiNativeWorkflow,
+  CapabilityMap,
+  ProjectCaseStudyModal,
+  BlogCard,
+  GithubIcon,
+  LinkedinIcon,
+  StarsCanvas,
+  ComputersCanvas,
+  EarthCanvas,
+  BallCanvas
 };
