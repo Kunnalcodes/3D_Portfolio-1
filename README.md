@@ -54,6 +54,35 @@ npm run build
 
 ---
 
+## 🌐 Deploy to Render
+
+This project is fully configured for zero-configuration deployment to [Render](https://render.com) as a **Static Site** (100% free tier, CDN-cached, 0-second cold starts).
+
+### Option A: Automatic Blueprint (1-Click)
+1. Push your repository to GitHub.
+2. In the Render Dashboard, click **New +** > **Blueprint**.
+3. Select your `3D_Portfolio` repository.
+4. Render automatically parses [`render.yaml`](file:///c:/coding/3d_Portfolio/render.yaml) and configures the build command, output directory (`dist`), and SPA routing rules.
+
+### Option B: Manual Static Site Setup
+1. In Render Dashboard, click **New +** > **Static Site**.
+2. Connect your `3D_Portfolio` repository.
+3. Configure settings:
+   - **Name**: `kunal-3d-portfolio`
+   - **Build Command**: `npm run build`
+   - **Publish Directory**: `dist`
+4. In **Redirects / Rewrites** tab, add an SPA fallback rewrite:
+   - **Type**: `Rewrite`
+   - **Source**: `/*`
+   - **Destination**: `/index.html`
+5. Under **Environment**, add the EmailJS keys from [`.env.example`](file:///c:/coding/3d_Portfolio/.env.example):
+   - `NODE_VERSION`: `20.18.0`
+   - `VITE_EMAILJS_SERVICE_ID`: (Your EmailJS Service ID)
+   - `VITE_EMAILJS_TEMPLATE_ID`: (Your EmailJS Template ID)
+   - `VITE_EMAILJS_PUBLIC_KEY`: (Your EmailJS Public Key)
+
+---
+
 ## 👤 Author
 
 **Kunal Sharma**

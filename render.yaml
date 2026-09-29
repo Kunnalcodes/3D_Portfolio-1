@@ -1,0 +1,26 @@
+# Render Blueprint Specification for Kunal Sharma's 3D Portfolio
+# Documentation: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: kunal-3d-portfolio
+    runtime: static
+    buildCommand: npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    routes:
+      # React Single Page Application (SPA) routing rewrite:
+      # Ensures routes like /work, /about, /blogs, /contact reload without 404
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: VITE_EMAILJS_SERVICE_ID
+        sync: false
+      - key: VITE_EMAILJS_TEMPLATE_ID
+        sync: false
+      - key: VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID
+        sync: false
+      - key: VITE_EMAILJS_PUBLIC_KEY
+        sync: false
