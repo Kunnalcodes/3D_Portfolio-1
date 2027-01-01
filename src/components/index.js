@@ -7,7 +7,6 @@ import WhatIBuild from "./WhatIBuild";
 import EngineeringEvolution from "./EngineeringEvolution";
 import SelectedWork from "./SelectedWork";
 import ProjectGallery from "./ProjectGallery";
-import ArchitectureLab from "./ArchitectureLab";
 import EngineeringPrinciples from "./EngineeringPrinciples";
 import HowIThink from "./HowIThink";
 import AiNativeWorkflow from "./AiNativeWorkflow";
@@ -27,7 +26,6 @@ export {
   EngineeringEvolution,
   SelectedWork,
   ProjectGallery,
-  ArchitectureLab,
   EngineeringPrinciples,
   HowIThink,
   AiNativeWorkflow,

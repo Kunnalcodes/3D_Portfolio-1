@@ -7,7 +7,6 @@ import {
   EngineeringEvolution,
   ProjectGallery,
   SelectedWork,
-  ArchitectureLab,
   EngineeringPrinciples,
   HowIThink,
   AiNativeWorkflow,
@@ -41,13 +40,8 @@ const Home = () => {
         <SelectedWork />
       </div>
 
-      {/* 06. Interactive Architecture Lab */}
-      <div className='bg-[#0A0D16] border-y border-white/5'>
-        <ArchitectureLab />
-      </div>
-
-      {/* 07. Engineering Principles */}
-      <div className='bg-[#08090E]'>
+      {/* 06. Engineering Principles */}
+      <div id='engineering' className='bg-[#0A0D16] border-y border-white/5'>
         <EngineeringPrinciples />
       </div>
 
