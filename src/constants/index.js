@@ -280,47 +280,6 @@ export const featuredProjects = [
     liveUrl: null,
   },
   {
-    id: "apix",
-    title: "APIX",
-    label: "Deep Case Study · AI & Distributed Systems",
-    category: "AI",
-    status: "Implemented Core / Active Architecture",
-    problem: "Benchmarking multiple LLMs and API providers simultaneously within a synchronous HTTP request causes gateway timeouts, UI freezes, and unpredictable latency.",
-    role: "System & AI Engineer",
-    overview: "An AI-powered API intelligence and benchmarking platform that evaluates token throughput, response latency, accuracy, and semantic quality across multiple LLM providers.",
-    principle: "Instead of forcing long-running AI benchmarking into the request-response cycle, asynchronous workers handle benchmark execution independently.",
-    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ", "FastAPI", "Python", "Sentence Transformers", "Ollama"],
-    architectureLayers: [
-      {
-        name: "Application Layer",
-        tech: "Next.js, React, TypeScript, PostgreSQL, Prisma",
-        responsibility: "User interface, job dispatching, live status subscriptions, and benchmark reporting.",
-      },
-      {
-        name: "Asynchronous Queue Layer",
-        tech: "Redis, BullMQ",
-        responsibility: "Decouples client HTTP cycles from long-running inference jobs; manages worker pooling and retries.",
-      },
-      {
-        name: "AI & Inference Worker Layer",
-        tech: "FastAPI, Python, Sentence Transformers, Hugging Face, Ollama, Provider Adapters",
-        responsibility: "Executes model calls, computes semantic similarity embeddings, extracts token metrics, and pushes results.",
-      },
-    ],
-    engineeringDecisions: [
-      "Utilized Redis-backed BullMQ job queues to isolate multi-provider HTTP calls from user sessions.",
-      "Implemented a standardized Provider Adapter pattern to plug in OpenAI, Anthropic, Gemini, or local Ollama endpoints with identical test harnesses.",
-      "Employed Sentence Transformers to compute semantic drift scores between expected outputs and generated model responses.",
-    ],
-    securityConsiderations: [
-      "Server-side encryption of provider API keys.",
-      "Per-user rate limiting and concurrency throttling on benchmark jobs.",
-    ],
-    outcome: "Achieved deterministic LLM benchmark execution with zero client-side timeouts and comparative cost/latency analytics.",
-    githubUrl: "https://github.com/Kunnalcodes",
-    liveUrl: null,
-  },
-  {
     id: "tracklane",
     title: "TRACKLANE",
     label: "Data Engineering · Analytics & Visualization",
@@ -402,27 +361,11 @@ export const moreProjects = [
     github: "https://github.com/Kunnalcodes",
   },
   {
-    name: "ThreatSuite",
-    category: "Security",
-    architecture: "Modular CLI & API Scanner",
-    description: "Automated vulnerability scanner evaluating web assets for common misconfigurations, exposed credentials, and SSL weaknesses.",
-    tech: ["Python", "Requests", "Security Automation", "JSON Reporting"],
-    github: "https://github.com/Kunnalcodes",
-  },
-  {
     name: "AI Chatbot Service",
     category: "AI",
     architecture: "Microservice / Tool-Calling API",
     description: "Conversational AI service integrating Gemini with Model Context Protocol (MCP) for context-aware customer queries.",
     tech: ["Node.js", "Gemini API", "MCP", "Express", "SSE Streams"],
-    github: "https://github.com/Kunnalcodes",
-  },
-  {
-    name: "LEARNSCAPE",
-    category: "Full-Stack",
-    architecture: "Modular Web Application",
-    description: "Interactive learning platform with real-time code sandboxing, interactive quizzes, and progress analytics.",
-    tech: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/Kunnalcodes",
   },
   {
@@ -543,7 +486,7 @@ export const architecturePatterns = [
     whenToUse: "Heavy, unpredictable or long-running tasks: security vulnerability scans, data scraping, PDF generation, AI benchmarking.",
     problemSolved: "Prevents client HTTP request timeouts and server thread blocking; enables scalable parallel task execution.",
     tradeoffs: "Requires message queue infrastructure (Redis) and stateful job tracking/reconciliation logic.",
-    exampleProject: "APIX Benchmarking Engine & WEBVITALS Scanner",
+    exampleProject: "WEBVITALS Scanner Pipeline",
   },
   {
     id: "ai-services",
@@ -565,7 +508,7 @@ export const architecturePatterns = [
     whenToUse: "Applications incorporating generative AI, contextual RAG, tool calling, and structured semantic parsing.",
     problemSolved: "Isolates fast-changing AI SDKs and prompt schemas from core database transactions; manages rate limits and token budgets.",
     tradeoffs: "Non-deterministic output handling, vendor cost management, and prompt regression testing.",
-    exampleProject: "Thread Security AI Assistant & APIX AI Layer",
+    exampleProject: "Thread Security AI Assistant",
   },
   {
     id: "microservices",
@@ -585,7 +528,7 @@ export const architecturePatterns = [
     whenToUse: "High-scale engineering with distinct scaling characteristics per service (e.g. AI workers needing GPUs, web server needing RAM).",
     problemSolved: "Independent horizontal scaling and fault isolation, so a crash in the scan engine does not bring down user authentication.",
     tradeoffs: "Complex distributed tracing, network failure modes, service discovery, and deployment orchestration.",
-    exampleProject: "APIX Distributed Architecture",
+    exampleProject: "Distributed Worker Architecture",
   },
 ];
 
@@ -721,6 +664,22 @@ export const achievements = [
     details: "Practical implementation of agentic AI coding workflows, codebase refactoring, and automated test synthesis.",
     type: "Certification",
   },
+];
+
+// 3D Rotating Technology Balls
+export const technologies = [
+  { name: "HTML 5", icon: html },
+  { name: "CSS 3", icon: css },
+  { name: "JavaScript", icon: javascript },
+  { name: "TypeScript", icon: typescript },
+  { name: "React JS", icon: reactjs },
+  { name: "Tailwind CSS", icon: tailwind },
+  { name: "Node JS", icon: nodejs },
+  { name: "MongoDB", icon: mongodb },
+  { name: "Three JS", icon: threejs },
+  { name: "Git", icon: git },
+  { name: "Docker", icon: docker },
+  { name: "Figma", icon: figma },
 ];
 
 // Technical Capability Matrix (No fake % bars)
