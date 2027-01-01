@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { personalInfo } from "../constants";
 import { Mail, Send, CheckCircle2, AlertCircle, ArrowUpRight, ExternalLink } from "lucide-react";
@@ -108,43 +109,56 @@ const ContactPage = () => {
     <div className='relative z-0 bg-[#FFFDFD] min-h-screen pt-28 pb-20'>
       <div className='max-w-7xl mx-auto px-6 sm:px-12 space-y-16'>
         {/* Header */}
-        <div className='max-w-3xl space-y-4'>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className='max-w-3xl space-y-4'
+        >
           <p className='text-[11px] font-mono text-pink-600 font-semibold uppercase tracking-[0.2em]'>
             Initiate Contact
           </p>
           <h1 className='text-3xl sm:text-6xl font-black text-slate-900 tracking-tight leading-tight'>
-            Have a problem <span className='text-emerald-gradient'>worth building</span>?
+            Have a problem <span className='text-brand-gradient'>worth building</span>?
           </h1>
           <p className='text-slate-600 text-base sm:text-xl leading-relaxed'>
             I&apos;m interested in software engineering opportunities, intelligent systems, full-stack products and security-conscious engineering.
           </p>
-        </div>
+        </motion.div>
 
         {/* Primary Contact Options Grid */}
         <div className='grid grid-cols-1 sm:grid-cols-3 gap-5'>
-          <a
+          <motion.a
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.08 }}
+            whileHover={{ y: -4 }}
             href={`mailto:${personalInfo.email}`}
-            className='p-6 rounded-2xl obsidian-card border border-slate-200/80 hover:border-emerald-300 transition-all flex flex-col justify-between group'
+            className='p-6 rounded-2xl obsidian-card border border-slate-200/80 hover:border-violet-300 transition-colors flex flex-col justify-between group'
           >
             <div>
-              <div className='w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mb-4 group-hover:scale-105 transition-transform'>
+              <div className='w-10 h-10 rounded-xl bg-violet-50 border border-violet-100 flex items-center justify-center text-violet-600 mb-4 group-hover:scale-105 transition-transform'>
                 <Mail className='w-5 h-5' />
               </div>
               <span className='text-xs font-mono text-slate-400 uppercase tracking-wider'>Email</span>
-              <h3 className='text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-0.5 truncate'>
+              <h3 className='text-base font-bold text-slate-900 group-hover:text-violet-700 transition-colors mt-0.5 truncate'>
                 {personalInfo.email}
               </h3>
             </div>
-            <span className='text-xs font-mono text-emerald-700 mt-4 inline-flex items-center gap-1'>
+            <span className='text-xs font-mono text-violet-700 mt-4 inline-flex items-center gap-1'>
               Email Me <ArrowUpRight className='w-3.5 h-3.5' />
             </span>
-          </a>
+          </motion.a>
 
-          <a
+          <motion.a
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.16 }}
+            whileHover={{ y: -4 }}
             href={personalInfo.linkedin}
             target='_blank'
             rel='noopener noreferrer'
-            className='p-6 rounded-2xl obsidian-card border border-slate-200/80 hover:border-pink-300 transition-all flex flex-col justify-between group'
+            className='p-6 rounded-2xl obsidian-card border border-slate-200/80 hover:border-pink-300 transition-colors flex flex-col justify-between group'
           >
             <div>
               <div className='w-10 h-10 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center text-pink-600 mb-4 group-hover:scale-105 transition-transform'>
@@ -158,31 +172,40 @@ const ContactPage = () => {
             <span className='text-xs font-mono text-pink-600 mt-4 inline-flex items-center gap-1'>
               Connect ↗
             </span>
-          </a>
+          </motion.a>
 
-          <a
+          <motion.a
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.24 }}
+            whileHover={{ y: -4 }}
             href={personalInfo.github}
             target='_blank'
             rel='noopener noreferrer'
-            className='p-6 rounded-2xl obsidian-card border border-slate-200/80 hover:border-emerald-300 transition-all flex flex-col justify-between group'
+            className='p-6 rounded-2xl obsidian-card border border-slate-200/80 hover:border-violet-300 transition-colors flex flex-col justify-between group'
           >
             <div>
-              <div className='w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mb-4 group-hover:scale-105 transition-transform'>
+              <div className='w-10 h-10 rounded-xl bg-violet-50 border border-violet-100 flex items-center justify-center text-violet-600 mb-4 group-hover:scale-105 transition-transform'>
                 <GithubIcon className='w-5 h-5' />
               </div>
               <span className='text-xs font-mono text-slate-400 uppercase tracking-wider'>Code Repositories</span>
-              <h3 className='text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-0.5'>
+              <h3 className='text-base font-bold text-slate-900 group-hover:text-violet-700 transition-colors mt-0.5'>
                 @Kunalconnects
               </h3>
             </div>
-            <span className='text-xs font-mono text-emerald-700 mt-4 inline-flex items-center gap-1'>
+            <span className='text-xs font-mono text-violet-700 mt-4 inline-flex items-center gap-1'>
               View Repositories ↗
             </span>
-          </a>
+          </motion.a>
         </div>
 
         {/* Contact Form Container */}
-        <div className='max-w-3xl p-8 sm:p-12 rounded-3xl obsidian-card border border-slate-200 space-y-6'>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className='max-w-3xl p-8 sm:p-12 rounded-3xl obsidian-card border border-slate-200 space-y-6'
+        >
           <div>
             <h2 className='text-2xl font-bold text-slate-900'>Send a direct message</h2>
             <p className='text-slate-600 text-sm mt-1'>
@@ -194,13 +217,13 @@ const ContactPage = () => {
             <div
               className={`p-4 rounded-xl flex items-start justify-between gap-3 text-xs sm:text-sm ${
                 status.type === "success"
-                  ? "bg-emerald-50 border border-emerald-200 text-emerald-900"
+                  ? "bg-violet-50 border border-violet-200 text-violet-900"
                   : "bg-pink-50 border border-pink-200 text-pink-900"
               }`}
             >
               <div className='flex items-start gap-2.5'>
                 {status.type === "success" ? (
-                  <CheckCircle2 className='w-4 h-4 mt-0.5 shrink-0 text-emerald-600' />
+                  <CheckCircle2 className='w-4 h-4 mt-0.5 shrink-0 text-violet-600' />
                 ) : (
                   <AlertCircle className='w-4 h-4 mt-0.5 shrink-0 text-pink-600' />
                 )}
@@ -299,14 +322,14 @@ const ContactPage = () => {
 
               <a
                 href={mailtoLink}
-                className='px-5 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 text-xs sm:text-sm font-mono transition-colors flex items-center gap-1.5'
+                className='px-5 py-3.5 rounded-xl bg-white hover:bg-violet-50 text-slate-700 hover:text-violet-800 border border-slate-200 text-xs sm:text-sm font-mono transition-colors flex items-center gap-1.5'
               >
                 <span>Direct Mail Client</span>
                 <ArrowUpRight className='w-3.5 h-3.5' />
               </a>
             </div>
           </form>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ const ScrollProgressBar = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className='fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-pink-500 via-rose-500 to-emerald-500 origin-left z-[60] pointer-events-none'
+      className='fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 origin-left z-[60] pointer-events-none'
     />
   );
 };

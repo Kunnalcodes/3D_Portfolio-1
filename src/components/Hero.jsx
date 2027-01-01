@@ -9,16 +9,16 @@ import { ComputersCanvas } from "./canvas";
 const Hero = () => {
   return (
     <section className='relative w-full h-screen mx-auto overflow-hidden bg-tech-grid bg-[#FFFDFD]'>
-      {/* Soft atmospheric pink & green ambient wash */}
-      <div className='absolute top-0 right-0 w-[520px] h-[520px] rounded-full bg-pink-200/30 blur-3xl pointer-events-none' />
-      <div className='absolute bottom-10 left-0 w-[420px] h-[420px] rounded-full bg-emerald-100/40 blur-3xl pointer-events-none' />
+      {/* Soft atmospheric pink & violet ambient wash */}
+      <div className='absolute top-0 right-0 w-[520px] h-[520px] rounded-full bg-pink-200/35 blur-3xl pointer-events-none' />
+      <div className='absolute bottom-10 left-0 w-[440px] h-[440px] rounded-full bg-violet-200/35 blur-3xl pointer-events-none' />
 
       {/* Editorial Content Overlay */}
       <div className='absolute inset-0 top-[105px] sm:top-[120px] max-w-7xl mx-auto px-6 sm:px-12 flex flex-row items-start gap-5 pointer-events-none z-10'>
         {/* Editorial accent line */}
         <div className='flex flex-col justify-center items-center mt-4 pointer-events-auto'>
           <div className='w-3.5 h-3.5 rounded-full bg-pink-600 ring-4 ring-pink-100' />
-          <div className='w-[2px] sm:h-72 h-36 bg-gradient-to-b from-pink-500 via-emerald-500/60 to-transparent mt-1' />
+          <div className='w-[2px] sm:h-72 h-36 bg-gradient-to-b from-pink-500 via-violet-500/60 to-transparent mt-1' />
         </div>
 
         <div className='pointer-events-auto max-w-2xl'>
@@ -70,9 +70,9 @@ const Hero = () => {
 
             <Link
               to='/engineering'
-              className='px-6 py-3 rounded-full bg-white hover:bg-emerald-50 text-slate-800 font-semibold text-xs sm:text-sm flex items-center gap-2 border border-slate-200 hover:border-emerald-300 shadow-sm transition-all'
+              className='px-6 py-3 rounded-full bg-white hover:bg-violet-50 text-slate-800 font-semibold text-xs sm:text-sm flex items-center gap-2 border border-slate-200 hover:border-violet-300 shadow-sm transition-all'
             >
-              <Network className='w-4 h-4 text-emerald-600' />
+              <Network className='w-4 h-4 text-violet-600' />
               <span>View Engineering</span>
             </Link>
 
@@ -95,7 +95,7 @@ const Hero = () => {
       {/* Scroll Down Indicator */}
       <div className='absolute xs:bottom-8 bottom-24 w-full flex justify-center items-center z-10 pointer-events-none'>
         <a href='#work' className='pointer-events-auto' aria-label='Scroll to work'>
-          <div className='w-[28px] h-[50px] rounded-full border-2 border-pink-300 flex justify-center items-start p-1.5 backdrop-blur-sm bg-white/80 hover:border-emerald-500 transition-colors shadow-sm'>
+          <div className='w-[28px] h-[50px] rounded-full border-2 border-pink-300 flex justify-center items-start p-1.5 backdrop-blur-sm bg-white/80 hover:border-violet-500 transition-colors shadow-sm'>
             <motion.div
               animate={{
                 y: [0, 18, 0],

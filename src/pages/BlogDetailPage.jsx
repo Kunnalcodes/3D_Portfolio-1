@@ -32,8 +32,8 @@ const CodeBlock = ({ language, code }) => {
         >
           {copied ? (
             <>
-              <Check className='w-3.5 h-3.5 text-emerald-400' />
-              <span className='text-emerald-400'>Copied!</span>
+              <Check className='w-3.5 h-3.5 text-violet-400' />
+              <span className='text-violet-400'>Copied!</span>
             </>
           ) : (
             <>
@@ -118,8 +118,8 @@ const BlogDetailPage = () => {
           >
             {linkCopied ? (
               <>
-                <Check className='w-3.5 h-3.5 text-emerald-600' />
-                <span className='text-emerald-700'>Link Copied</span>
+                <Check className='w-3.5 h-3.5 text-violet-600' />
+                <span className='text-violet-700'>Link Copied</span>
               </>
             ) : (
               <>
@@ -159,7 +159,7 @@ const BlogDetailPage = () => {
 
           {/* Author info */}
           <div className='flex items-center gap-3 pt-2'>
-            <div className='w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-emerald-500 p-[2px]'>
+            <div className='w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-violet-600 p-[2px]'>
               <div className='w-full h-full bg-white rounded-full flex items-center justify-center text-slate-900 font-bold text-sm'>
                 KS
               </div>
@@ -217,7 +217,7 @@ const BlogDetailPage = () => {
                 <ul key={idx} className='space-y-2.5 my-4 pl-2'>
                   {block.items.map((item, itemIdx) => (
                     <li key={itemIdx} className='flex items-start gap-3 text-base text-slate-700'>
-                      <span className='w-2 h-2 rounded-full bg-emerald-500 mt-2.5 shrink-0'></span>
+                      <span className='w-2 h-2 rounded-full bg-violet-500 mt-2.5 shrink-0'></span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -236,7 +236,7 @@ const BlogDetailPage = () => {
           {blog.tags.map((tag) => (
             <span
               key={tag}
-              className='px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-100 text-xs text-emerald-800 font-mono font-medium'
+              className='px-3 py-1 rounded-lg bg-violet-50 border border-violet-100 text-xs text-violet-800 font-mono font-medium'
             >
               {tag}
             </span>
@@ -245,7 +245,7 @@ const BlogDetailPage = () => {
 
         {/* Author Bio Card */}
         <div className='obsidian-card rounded-3xl p-6 sm:p-8 border border-slate-200 flex flex-col sm:flex-row items-center sm:items-start gap-5'>
-          <div className='w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 to-emerald-500 p-[2px] shrink-0'>
+          <div className='w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 to-violet-600 p-[2px] shrink-0'>
             <div className='w-full h-full bg-white rounded-[14px] flex items-center justify-center text-slate-900 font-black text-xl'>
               KS
             </div>
@@ -268,7 +268,7 @@ const BlogDetailPage = () => {
                 href={personalInfo.linkedin}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='text-xs text-emerald-700 hover:underline font-semibold'
+                className='text-xs text-violet-700 hover:underline font-semibold'
               >
                 LinkedIn →
               </a>

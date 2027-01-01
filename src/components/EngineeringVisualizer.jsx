@@ -73,25 +73,29 @@ const EngineeringVisualizer = () => {
           return (
             <React.Fragment key={node.id}>
               <motion.div
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: index * 0.06 }}
                 onMouseEnter={() => {
                   setHoveredNode(node.id);
                   setActiveNode(node);
                 }}
                 onMouseLeave={() => setHoveredNode(null)}
                 onClick={() => setActiveNode(node)}
-                whileHover={{ scale: 1.01 }}
+                whileHover={{ scale: 1.015, x: 2 }}
                 className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
                   isSelected || isHovered
-                    ? "bg-pink-50/70 border-pink-300 shadow-sm"
-                    : "bg-slate-50/70 border-slate-200/70 hover:border-emerald-200"
+                    ? "bg-pink-50/75 border-pink-300 shadow-sm"
+                    : "bg-slate-50/70 border-slate-200/70 hover:border-violet-200"
                 }`}
               >
                 <div className='flex items-center gap-3'>
                   <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
                       isSelected || isHovered
                         ? "bg-pink-600 text-white"
-                        : "bg-white border border-slate-200 text-emerald-600"
+                        : "bg-white border border-slate-200 text-violet-600"
                     }`}
                   >
                     <Icon className='w-4 h-4' />
@@ -130,13 +134,13 @@ const EngineeringVisualizer = () => {
         key={activeNode.id}
         initial={{ opacity: 0, y: 5 }}
         animate={{ opacity: 1, y: 0 }}
-        className='mt-4 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-xs'
+        className='mt-4 p-3.5 rounded-xl bg-violet-50/80 border border-violet-200/80 text-xs'
       >
         <div className='flex items-center justify-between mb-1'>
-          <span className='font-mono font-semibold text-emerald-800 text-[11px] uppercase tracking-wider'>
+          <span className='font-mono font-semibold text-violet-800 text-[11px] uppercase tracking-wider'>
             Layer Responsibility
           </span>
-          <span className='text-[10px] font-mono text-emerald-700'>Selected</span>
+          <span className='text-[10px] font-mono text-violet-700'>Selected</span>
         </div>
         <p className='text-slate-700 text-[12px] leading-relaxed'>
           {activeNode.role}

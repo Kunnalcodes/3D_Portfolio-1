@@ -12,7 +12,7 @@ module.exports = {
         porcelain: {
           50: "#FFFDFD",
           100: "#FDF8FA",
-          200: "#FAF1F5",
+          200: "#F8F6FF",
         },
         primary: "#FFFDFD",
         secondary: "#475569",
@@ -30,20 +30,20 @@ module.exports = {
           600: "#DB2777",
           700: "#BE185D",
         },
-        emerald: {
-          DEFAULT: "#059669",
-          light: "#10B981",
-          glow: "#34D399",
-          dark: "#047857",
+        violetbrand: {
+          DEFAULT: "#7C3AED",
+          light: "#8B5CF6",
+          glow: "#A78BFA",
+          dark: "#6D28D9",
         },
         "black-100": "#FFFFFF",
         "black-200": "#F8FAFC",
         "white-100": "#0F172A",
       },
       boxShadow: {
-        card: "0 10px 30px -12px rgba(219, 39, 119, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04)",
-        "card-hover": "0 20px 40px -15px rgba(219, 39, 119, 0.14), 0 8px 20px -6px rgba(5, 150, 105, 0.08)",
-        "emerald-sm": "0 8px 20px -6px rgba(5, 150, 105, 0.25)",
+        card: "0 10px 30px -12px rgba(219, 39, 119, 0.08), 0 4px 12px -4px rgba(124, 58, 237, 0.05)",
+        "card-hover": "0 20px 40px -15px rgba(219, 39, 119, 0.14), 0 8px 20px -6px rgba(124, 58, 237, 0.12)",
+        "violet-sm": "0 8px 20px -6px rgba(124, 58, 237, 0.28)",
         "pink-sm": "0 8px 20px -6px rgba(219, 39, 119, 0.25)",
       },
       screens: {

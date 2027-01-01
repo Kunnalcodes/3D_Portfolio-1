@@ -52,7 +52,7 @@ const BlogsPage = () => {
               Technical Engineering Insights
             </p>
             <h1 className='text-4xl sm:text-6xl font-black text-slate-900 tracking-tight'>
-              Blogs &amp; <span className='text-emerald-gradient'>Writeups</span>
+              Blogs &amp; <span className='text-brand-gradient'>Writeups</span>
             </h1>
             <p className='text-slate-600 text-base sm:text-lg max-w-2xl mt-3 leading-relaxed'>
               Deep dives into full-stack software architecture, data analytics telemetry in Python, zero-overhead memory in C, and interactive 3D WebGL graphics.
@@ -71,7 +71,7 @@ const BlogsPage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className='relative rounded-3xl overflow-hidden bg-gradient-to-br from-pink-50/80 via-white to-emerald-50/80 border border-pink-200/70 p-8 sm:p-12 shadow-card'
+            className='relative rounded-3xl overflow-hidden bg-gradient-to-br from-pink-50/80 via-white to-violet-50/80 border border-pink-200/70 p-8 sm:p-12 shadow-card'
           >
             <div className='max-w-3xl relative z-10 space-y-4'>
               <div className='flex items-center gap-3 flex-wrap'>
@@ -111,7 +111,7 @@ const BlogsPage = () => {
                   {featuredBlog.tags.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className='text-xs text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100 font-mono'
+                      className='text-xs text-violet-800 bg-violet-50 px-2.5 py-1 rounded-lg border border-violet-100 font-mono'
                     >
                       {tag}
                     </span>
@@ -131,7 +131,7 @@ const BlogsPage = () => {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${
                   activeCategory === cat
-                    ? "bg-emerald-600 text-white shadow-emerald-sm"
+                    ? "bg-violet-600 text-white shadow-violet-sm"
                     : "text-slate-600 hover:text-slate-900 hover:bg-pink-50"
                 }`}
               >
@@ -199,7 +199,7 @@ const BlogsPage = () => {
 
           <Link
             to='/contact'
-            className='px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-emerald-sm transition-all shrink-0'
+            className='px-6 py-3 rounded-full bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold shadow-violet-sm transition-all shrink-0'
           >
             Start Conversation
           </Link>

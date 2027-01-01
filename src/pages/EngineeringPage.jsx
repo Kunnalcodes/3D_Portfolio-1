@@ -15,7 +15,7 @@ const EngineeringPage = () => {
         <EngineeringPrinciples />
       </div>
       <HowIThink />
-      <div className='bg-[#F5FAF7]/70 border-y border-emerald-100/70'>
+      <div className='bg-[#F8F6FF]/80 border-y border-violet-100/80'>
         <AiNativeWorkflow />
       </div>
       <CapabilityMap />

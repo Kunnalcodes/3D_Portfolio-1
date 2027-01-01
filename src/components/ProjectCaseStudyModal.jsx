@@ -35,7 +35,7 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
           className='relative w-full max-w-4xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[92vh] flex flex-col my-auto'
         >
           {/* Top Header Bar */}
-          <div className='p-6 sm:p-8 bg-gradient-to-r from-pink-50/80 via-white to-emerald-50/80 border-b border-slate-200 flex items-start justify-between gap-4'>
+          <div className='p-6 sm:p-8 bg-gradient-to-r from-pink-50/80 via-white to-violet-50/80 border-b border-slate-200 flex items-start justify-between gap-4'>
             <div>
               <div className='flex items-center gap-3 mb-2'>
                 <span className='text-xs font-mono font-semibold text-pink-600 uppercase tracking-wider'>
@@ -79,14 +79,14 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
             {/* 02. Overview / Principle */}
             {project.overview && (
               <div className='space-y-2'>
-                <h3 className='text-sm font-mono font-bold text-emerald-700 uppercase tracking-wider'>
+                <h3 className='text-sm font-mono font-bold text-violet-700 uppercase tracking-wider'>
                   02. Overview &amp; Engineering Scope
                 </h3>
                 <p className='text-slate-600 text-sm leading-relaxed'>
                   {project.overview}
                 </p>
                 {project.principle && (
-                  <div className='p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-medium italic mt-2'>
+                  <div className='p-4 rounded-xl bg-violet-50 border border-violet-200 text-violet-900 text-xs sm:text-sm font-medium italic mt-2'>
                     Principle: &ldquo;{project.principle}&rdquo;
                   </div>
                 )}
@@ -99,7 +99,7 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
                 <h3 className='text-sm font-mono font-bold text-pink-600 uppercase tracking-wider'>
                   03. System Architecture
                 </h3>
-                <div className='p-4 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs sm:text-sm text-emerald-300 leading-relaxed overflow-x-auto'>
+                <div className='p-4 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs sm:text-sm text-pink-200 leading-relaxed overflow-x-auto'>
                   {project.architectureText}
                 </div>
               </div>
@@ -115,7 +115,7 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
                   {project.architectureLayers.map((layer) => (
                     <div key={layer.name} className='p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5'>
                       <h4 className='font-bold text-slate-900 text-xs'>{layer.name}</h4>
-                      <p className='text-emerald-700 font-mono text-[11px]'>{layer.tech}</p>
+                      <p className='text-violet-700 font-mono text-[11px]'>{layer.tech}</p>
                       <p className='text-slate-600 text-[11px] leading-relaxed'>{layer.responsibility}</p>
                     </div>
                   ))}
@@ -126,13 +126,13 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
             {/* Modules / Roles if present */}
             {project.modules && (
               <div className='space-y-3'>
-                <h3 className='text-sm font-mono font-bold text-emerald-700 uppercase tracking-wider'>
+                <h3 className='text-sm font-mono font-bold text-violet-700 uppercase tracking-wider'>
                   Active Subsystems &amp; Modules
                 </h3>
                 <div className='grid grid-cols-1 sm:grid-cols-2 gap-2'>
                   {project.modules.map((m, idx) => (
                     <div key={idx} className='flex items-center gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200/70 text-xs text-slate-700 font-mono'>
-                      <CheckCircle2 className='w-3.5 h-3.5 text-emerald-600 shrink-0' />
+                      <CheckCircle2 className='w-3.5 h-3.5 text-violet-600 shrink-0' />
                       <span>{m}</span>
                     </div>
                   ))}
@@ -143,7 +143,7 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
             {/* 04. Key Engineering Decisions */}
             {project.engineeringDecisions && project.engineeringDecisions.length > 0 && (
               <div className='space-y-3'>
-                <h3 className='text-sm font-mono font-bold text-emerald-700 uppercase tracking-wider'>
+                <h3 className='text-sm font-mono font-bold text-violet-700 uppercase tracking-wider'>
                   04. Key Engineering Decisions
                 </h3>
                 <ul className='space-y-2.5'>
@@ -167,7 +167,7 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
                 <ul className='space-y-2'>
                   {project.securityConsiderations.map((sec, i) => (
                     <li key={i} className='flex items-start gap-2.5 text-xs sm:text-sm text-slate-700'>
-                      <ShieldCheck className='w-4 h-4 text-emerald-600 shrink-0 mt-0.5' />
+                      <ShieldCheck className='w-4 h-4 text-violet-600 shrink-0 mt-0.5' />
                       <span>{sec}</span>
                     </li>
                   ))}
@@ -177,8 +177,8 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
 
             {/* 06. Outcome */}
             {project.outcome && (
-              <div className='p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm space-y-1'>
-                <span className='font-mono font-bold text-emerald-800 uppercase tracking-wider'>
+              <div className='p-4 rounded-2xl bg-violet-50 border border-violet-200 text-xs sm:text-sm space-y-1'>
+                <span className='font-mono font-bold text-violet-800 uppercase tracking-wider'>
                   06. Concrete Result &amp; Impact
                 </span>
                 <p className='text-slate-700 leading-relaxed'>
@@ -235,7 +235,7 @@ const ProjectCaseStudyModal = ({ project, onClose }) => {
                 href={project.liveUrl}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-emerald-sm transition-all'
+                className='px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-violet-sm transition-all'
               >
                 <span>Live Deployment</span>
                 <ExternalLink className='w-4 h-4' />

@@ -9,14 +9,14 @@ const NotFoundPage = () => {
       <StarsCanvas />
 
       <div className='text-center obsidian-card p-10 sm:p-16 rounded-3xl border border-pink-200/80 max-w-lg mx-auto relative z-10 space-y-6'>
-        <div className='w-20 h-20 rounded-3xl bg-gradient-to-tr from-pink-500 to-emerald-500 p-[2px] mx-auto'>
+        <div className='w-20 h-20 rounded-3xl bg-gradient-to-tr from-pink-500 to-violet-600 p-[2px] mx-auto'>
           <div className='w-full h-full bg-white rounded-[22px] flex items-center justify-center'>
             <Compass className='w-10 h-10 text-pink-600 animate-spin' style={{ animationDuration: '8s' }} />
           </div>
         </div>
 
         <div>
-          <h1 className='text-6xl sm:text-8xl font-black text-emerald-gradient'>
+          <h1 className='text-6xl sm:text-8xl font-black text-brand-gradient'>
             404
           </h1>
           <h2 className='text-2xl font-bold text-slate-900 mt-2'>Page Not Found</h2>

@@ -44,7 +44,7 @@ const Navbar = () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <div className='relative w-9 h-9 rounded-xl p-[1.5px] bg-gradient-to-tr from-pink-500 to-emerald-500 group-hover:scale-105 transition-transform'>
+          <div className='relative w-9 h-9 rounded-xl p-[1.5px] bg-gradient-to-tr from-pink-500 to-violet-600 group-hover:scale-105 transition-transform'>
             <div className='w-full h-full bg-white rounded-[10px] flex items-center justify-center'>
               <img src={logo} alt='logo' className='w-5 h-5 object-contain' />
             </div>
@@ -84,7 +84,7 @@ const Navbar = () => {
         <div className='hidden sm:flex items-center gap-3'>
           <Link
             to='/contact'
-            className='px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-mono font-semibold shadow-emerald-sm transition-all flex items-center gap-1.5 group'
+            className='px-5 py-2 rounded-full bg-violet-600 hover:bg-violet-700 text-white text-xs font-mono font-semibold shadow-violet-sm transition-all flex items-center gap-1.5 group'
           >
             <span>Let&apos;s Connect</span>
             <ArrowUpRight className='w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform' />
@@ -133,7 +133,7 @@ const Navbar = () => {
                 <Link
                   to='/contact'
                   onClick={() => setToggle(false)}
-                  className='w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white text-center text-xs font-mono font-bold flex items-center justify-center gap-1.5'
+                  className='w-full py-2.5 px-4 rounded-xl bg-violet-600 text-white text-center text-xs font-mono font-bold flex items-center justify-center gap-1.5'
                 >
                   <span>Let&apos;s Connect</span>
                   <ArrowUpRight className='w-3.5 h-3.5' />

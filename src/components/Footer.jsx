@@ -14,7 +14,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className='w-full bg-gradient-to-b from-[#FFFDFD] via-[#FDF6F9] to-[#F5FAF7] border-t border-pink-100 pt-16 pb-12 relative z-10'>
+    <footer className='w-full bg-gradient-to-b from-[#FFFDFD] via-[#FDF6F9] to-[#F7F4FD] border-t border-pink-100 pt-16 pb-12 relative z-10'>
       <div className='max-w-7xl mx-auto px-6 sm:px-12'>
         <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-12 border-b border-pink-100/80'>
           {/* Left info & Navigation */}
@@ -43,7 +43,7 @@ const Footer = () => {
                   href={personalInfo.linkedin}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='w-9 h-9 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 hover:text-emerald-600 flex items-center justify-center text-slate-600 shadow-sm transition-colors'
+                  className='w-9 h-9 rounded-lg bg-white border border-slate-200 hover:border-violet-400 hover:text-violet-600 flex items-center justify-center text-slate-600 shadow-sm transition-colors'
                   aria-label='LinkedIn'
                 >
                   <LinkedinIcon className='w-4 h-4' />

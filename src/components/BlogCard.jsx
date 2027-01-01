@@ -6,11 +6,17 @@ import { Clock, Calendar, ArrowRight } from "lucide-react";
 const BlogCard = ({ blog, index = 0 }) => {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 24, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay: index * 0.08 }}
-      className='group relative rounded-3xl obsidian-card border border-slate-200/80 hover:border-pink-300 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300'
+      transition={{
+        type: "spring",
+        stiffness: 115,
+        damping: 18,
+        delay: index * 0.09,
+      }}
+      whileHover={{ y: -5 }}
+      className='group relative rounded-3xl obsidian-card border border-slate-200/80 hover:border-pink-300 p-6 sm:p-7 flex flex-col justify-between transition-colors duration-300'
     >
       <div>
         {/* Top Metadata */}
@@ -50,7 +56,7 @@ const BlogCard = ({ blog, index = 0 }) => {
           {blog.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className='text-[11px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md'
+              className='text-[11px] font-mono text-violet-800 bg-violet-50 border border-violet-100 px-2 py-0.5 rounded-md'
             >
               {tag}
             </span>
@@ -59,7 +65,7 @@ const BlogCard = ({ blog, index = 0 }) => {
 
         <Link
           to={`/blogs/${blog.slug}`}
-          className='flex items-center gap-1 text-sm font-semibold text-pink-600 group-hover:text-emerald-700 group-hover:translate-x-1 transition-all'
+          className='flex items-center gap-1 text-sm font-semibold text-pink-600 group-hover:text-violet-700 group-hover:translate-x-1 transition-all'
         >
           <span>Read</span>
           <ArrowRight className='w-4 h-4' />
