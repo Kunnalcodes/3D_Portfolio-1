@@ -178,67 +178,71 @@ const Home = ({ initialSection }) => {
   }, [initialSection]);
 
   return (
-    <div className='max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-16 space-y-24'>
-      {/* Hero: visible immediately without hiding text before scripts */}
-      <section className='grid grid-cols-1 lg:grid-cols-12 gap-10 items-center'>
-        <div className='lg:col-span-7 space-y-5'>
-          <p className='text-xs font-mono text-[#D6A8D8] uppercase tracking-widest'>
-            {personalInfo.location}
-          </p>
-          <h1 className='text-4xl sm:text-5xl font-extrabold tracking-tight text-[#F5F3F7] leading-tight'>
-            {personalInfo.name}
-          </h1>
-          <p className='text-lg sm:text-xl font-medium text-[#DDD6E3]'>
-            {personalInfo.roleLine}
-          </p>
-          <p className='text-base text-[#9E96A6] max-w-xl leading-relaxed'>
-            {personalInfo.summary}
-          </p>
+    <div className='bg-[#0C0B0E]'>
+      {/* Full-bleed strictly viewport-bounded Hero with 3D model covering the entire section */}
+      <section className='relative w-full h-[100svh] min-h-[620px] max-h-[960px] overflow-hidden border-b border-[#2A2630]/60'>
+        <Suspense fallback={null}>
+          <HeroScene />
+        </Suspense>
 
-          <div className='flex flex-wrap items-center gap-3 pt-2'>
-            <a
-              href={personalInfo.resumePath}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-5 py-2.5 rounded-lg bg-[#D6A8D8] hover:bg-[#E6C6E8] text-[#0C0B0E] font-semibold text-sm inline-flex items-center gap-2 transition-colors'
-            >
-              <FileText className='w-4 h-4' />
-              <span>Resume (PDF)</span>
-            </a>
+        {/* Subtle legibility scrim behind hero text */}
+        <div
+          className='absolute inset-0 pointer-events-none'
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(12,11,14,0.82) 0%, rgba(12,11,14,0.45) 48%, rgba(12,11,14,0.88) 100%)",
+          }}
+        />
 
-            <a
-              href={personalInfo.github}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='px-5 py-2.5 rounded-lg bg-[#141217] hover:bg-[#1C1920] text-[#F5F3F7] border border-[#2A2630] font-medium text-sm inline-flex items-center gap-2 transition-colors'
-            >
-              <GithubIcon className='w-4 h-4' />
-              <span>GitHub</span>
-            </a>
+        <div className='relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pointer-events-none'>
+          <div className='max-w-2xl space-y-4 pointer-events-auto'>
+            <p className='text-xs font-mono text-[#D6A8D8] uppercase tracking-widest'>
+              {personalInfo.location}
+            </p>
+            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F5F3F7] leading-tight'>
+              {personalInfo.name}
+            </h1>
+            <p className='text-lg sm:text-xl font-medium text-[#DDD6E3]'>
+              {personalInfo.roleLine}
+            </p>
+            <p className='text-sm sm:text-base text-[#9E96A6] max-w-xl leading-relaxed'>
+              {personalInfo.summary}
+            </p>
 
-            <Link
-              to='/contact'
-              className='px-5 py-2.5 rounded-lg bg-[#141217] hover:bg-[#1C1920] text-[#F5F3F7] border border-[#2A2630] font-medium text-sm inline-flex items-center gap-2 transition-colors'
-            >
-              <Mail className='w-4 h-4 text-[#D6A8D8]' />
-              <span>Contact</span>
-            </Link>
+            <div className='flex flex-wrap items-center gap-3 pt-2'>
+              <a
+                href={personalInfo.resumePath}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='px-5 py-2.5 rounded-lg bg-[#D6A8D8] hover:bg-[#E6C6E8] text-[#0C0B0E] font-semibold text-sm inline-flex items-center gap-2 transition-colors'
+              >
+                <FileText className='w-4 h-4' />
+                <span>Resume (PDF)</span>
+              </a>
+
+              <a
+                href={personalInfo.github}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='px-5 py-2.5 rounded-lg bg-[#141217]/90 hover:bg-[#1C1920] text-[#F5F3F7] border border-[#2A2630] font-medium text-sm inline-flex items-center gap-2 backdrop-blur-sm transition-colors'
+              >
+                <GithubIcon className='w-4 h-4' />
+                <span>GitHub</span>
+              </a>
+
+              <Link
+                to='/contact'
+                className='px-5 py-2.5 rounded-lg bg-[#141217]/90 hover:bg-[#1C1920] text-[#F5F3F7] border border-[#2A2630] font-medium text-sm inline-flex items-center gap-2 backdrop-blur-sm transition-colors'
+              >
+                <Mail className='w-4 h-4 text-[#D6A8D8]' />
+                <span>Contact</span>
+              </Link>
+            </div>
           </div>
         </div>
-
-        {/* Single lazy-loaded, viewport-bounded 3D scene */}
-        <div className='lg:col-span-5'>
-          <Suspense
-            fallback={
-              <div className='w-full h-[260px] sm:h-[340px] lg:h-[400px] rounded-2xl bg-[#141217] border border-[#2A2630] flex items-center justify-center'>
-                <span className='canvas-loader' aria-label='Loading preview' />
-              </div>
-            }
-          >
-            <HeroScene />
-          </Suspense>
-        </div>
       </section>
+
+      <div className='max-w-5xl mx-auto px-5 sm:px-8 pt-20 pb-16 space-y-24'>
 
       {/* Featured Projects (3 only, shown once, plain text cards) */}
       <motion.section id='projects' {...revealProps} className='scroll-mt-24 space-y-8'>
@@ -466,6 +470,7 @@ const Home = ({ initialSection }) => {
       </motion.section>
 
       <ProjectCaseModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      </div>
     </div>
   );
 };
