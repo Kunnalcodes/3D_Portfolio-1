@@ -1,6 +1,7 @@
 import React, { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import { Monitor } from "lucide-react";
 
 const ComputerMesh = ({ active }) => {
   const computer = useGLTF("/desktop_pc/scene.gltf");
@@ -9,7 +10,7 @@ const ComputerMesh = ({ active }) => {
   useFrame((state) => {
     if (!active || !ref.current) return;
     const t = state.clock.getElapsedTime();
-    ref.current.position.y = -3.15 + Math.sin(t * 0.6) * 0.09;
+    ref.current.position.y = -2.9 + Math.sin(t * 0.6) * 0.08;
     ref.current.rotation.y = -0.22 + Math.sin(t * 0.35) * 0.08;
   });
 
@@ -21,10 +22,10 @@ const ComputerMesh = ({ active }) => {
         position={[-20, 45, 10]}
         angle={0.14}
         penumbra={1}
-        intensity={1.15}
+        intensity={1.1}
       />
-      <pointLight position={[-8, 3, 5]} intensity={0.65} color='#D6A8D8' />
-      <group ref={ref} position={[0, -3.15, -1.4]} rotation={[-0.01, -0.22, -0.06]} scale={0.78}>
+      <pointLight position={[-8, 3, 5]} intensity={0.6} color='#D6A8D8' />
+      <group ref={ref} position={[0, -2.9, -1.2]} rotation={[-0.01, -0.22, -0.06]} scale={0.72}>
         <primitive object={computer.scene} />
       </group>
     </mesh>
@@ -32,14 +33,15 @@ const ComputerMesh = ({ active }) => {
 };
 
 const StaticFallback = () => (
-  <div
-    className='w-full h-full'
-    style={{
-      background:
-        "radial-gradient(circle at 68% 42%, rgba(214, 168, 216, 0.14), rgba(12, 11, 14, 0) 55%)",
-    }}
-    aria-hidden='true'
-  />
+  <div className='w-full h-full flex flex-col items-center justify-center bg-[#141217] border border-[#2A2630] rounded-2xl p-6 text-center'>
+    <div className='w-14 h-14 rounded-xl bg-[#D6A8D8]/10 border border-[#D6A8D8]/25 flex items-center justify-center text-[#D6A8D8] mb-4'>
+      <Monitor className='w-7 h-7' />
+    </div>
+    <p className='text-sm font-semibold text-[#F5F3F7]'>Workstation Preview</p>
+    <p className='text-xs font-mono text-[#9E96A6] mt-1 max-w-xs'>
+      Static view shown on mobile, reduced motion, or low-power devices.
+    </p>
+  </div>
 );
 
 const canUse3D = () => {
@@ -84,25 +86,19 @@ const HeroScene = () => {
   return (
     <div
       ref={containerRef}
-      className='absolute inset-0 w-full h-full overflow-hidden'
-      aria-label='Interactive 3D workstation background'
+      className='w-full h-[260px] sm:h-[340px] lg:h-[400px] max-h-[420px] rounded-2xl overflow-hidden bg-[#141217] border border-[#2A2630] relative'
+      aria-label='Interactive 3D workstation preview'
     >
       {enabled ? (
         <Canvas
           frameloop={inView ? "always" : "never"}
           dpr={[1, 1.5]}
-          camera={{ position: [20, 3, 5], fov: 25 }}
+          camera={{ position: [19, 3, 5], fov: 26 }}
           gl={{ antialias: true, powerPreference: "default" }}
           className='w-full h-full block'
         >
           <Suspense fallback={null}>
-            <OrbitControls
-              enableZoom={false}
-              enablePan={false}
-              autoRotate={false}
-              maxPolarAngle={Math.PI / 2}
-              minPolarAngle={Math.PI / 2.25}
-            />
+            <OrbitControls enableZoom={false} enablePan={false} autoRotate={false} />
             <ComputerMesh active={inView} />
             <Preload all />
           </Suspense>
