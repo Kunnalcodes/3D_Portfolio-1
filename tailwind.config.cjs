@@ -9,16 +9,16 @@ module.exports = {
       },
       colors: {
         accent: {
-          DEFAULT: "#D6A8D8",
-          hover: "#E6C6E8",
-          muted: "rgba(214, 168, 216, 0.14)",
+          DEFAULT: "#10B981",
+          hover: "#34D399",
+          muted: "rgba(16, 185, 129, 0.12)",
         },
         surface: {
-          DEFAULT: "#0C0B0E",
-          card: "#141217",
-          elevated: "#1C1920",
+          DEFAULT: "#09090B",
+          card: "#111114",
+          elevated: "#18181B",
         },
-        line: "#2A2630",
+        line: "#27272A",
       },
     },
   },

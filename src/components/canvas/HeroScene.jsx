@@ -16,7 +16,7 @@ const ComputerMesh = ({ active }) => {
 
   return (
     <mesh>
-      <hemisphereLight intensity={0.4} groundColor='#0C0B0E' />
+      <hemisphereLight intensity={0.4} groundColor='#09090B' />
       <ambientLight intensity={0.3} />
       <spotLight
         position={[-20, 45, 10]}
@@ -24,7 +24,7 @@ const ComputerMesh = ({ active }) => {
         penumbra={1}
         intensity={1.1}
       />
-      <pointLight position={[-8, 3, 5]} intensity={0.6} color='#D6A8D8' />
+      <pointLight position={[-8, 3, 5]} intensity={0.6} color='#10B981' />
       <group ref={ref} position={[0, -2.9, -1.2]} rotation={[-0.01, -0.22, -0.06]} scale={0.72}>
         <primitive object={computer.scene} />
       </group>
@@ -33,12 +33,12 @@ const ComputerMesh = ({ active }) => {
 };
 
 const StaticFallback = () => (
-  <div className='w-full h-full flex flex-col items-center justify-center bg-[#141217] border border-[#2A2630] rounded-2xl p-6 text-center'>
-    <div className='w-14 h-14 rounded-xl bg-[#D6A8D8]/10 border border-[#D6A8D8]/25 flex items-center justify-center text-[#D6A8D8] mb-4'>
+  <div className='w-full h-full flex flex-col items-center justify-center bg-[#111114] border border-[#27272A] rounded-2xl p-6 text-center'>
+    <div className='w-14 h-14 rounded-xl bg-[#10B981]/10 border border-[#10B981]/25 flex items-center justify-center text-[#10B981] mb-4'>
       <Monitor className='w-7 h-7' />
     </div>
-    <p className='text-sm font-semibold text-[#F5F3F7]'>Workstation Preview</p>
-    <p className='text-xs font-mono text-[#9E96A6] mt-1 max-w-xs'>
+    <p className='text-sm font-semibold text-[#FAFAFA]'>Workstation Preview</p>
+    <p className='text-xs font-mono text-[#A1A1AA] mt-1 max-w-xs'>
       Static view shown on mobile, reduced motion, or low-power devices.
     </p>
   </div>
@@ -86,7 +86,7 @@ const HeroScene = () => {
   return (
     <div
       ref={containerRef}
-      className='w-full h-[260px] sm:h-[340px] lg:h-[400px] max-h-[420px] rounded-2xl overflow-hidden bg-[#141217] border border-[#2A2630] relative'
+      className='w-full h-[260px] sm:h-[340px] lg:h-[400px] max-h-[420px] rounded-2xl overflow-hidden bg-[#111114] border border-[#27272A] relative'
       aria-label='Interactive 3D workstation preview'
     >
       {enabled ? (
