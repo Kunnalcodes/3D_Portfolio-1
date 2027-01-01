@@ -10,7 +10,7 @@ export const personalInfo = {
   email: "kunaldigitalconnect@gmail.com",
   location: "Punjab, India",
   github: "https://github.com/Kunnalcodes",
-  linkedin: "https://www.linkedin.com/in/kunal-sharma-tech/",
+  linkedin: "https://www.linkedin.com/in/kunalsharma33",
   resumePath: "/resume.pdf",
 };
 
@@ -29,6 +29,8 @@ export const featuredProjects = [
     name: "EduNexus",
     category: "Full-Stack",
     status: "Live",
+    thumbnail: "/projects/edunexus.jpg",
+    thumbnailAlt: "EduNexus institutional command center dashboard screenshot",
     liveUrl: "https://edunexus.kunnalcodes.com/",
     codeUrl: null, // Ask Kunal for repo URL
     summary:
@@ -53,6 +55,8 @@ export const featuredProjects = [
     name: "WebVitals",
     category: "Security",
     status: "Live",
+    thumbnail: "/projects/webvitals.png",
+    thumbnailAlt: "WebVitals security, tech stack, and SEO scanner screenshot",
     liveUrl: "https://webvitals.kunnalcodes.com/",
     codeUrl: null, // Ask Kunal for repo URL
     summary:
@@ -96,6 +100,32 @@ export const featuredProjects = [
       "Mobile-responsive booking flow and route fare estimator.",
     ],
     needsFromOwner: "Screenshot, whether code link should be listed, and any verified booking stats.",
+  },
+  {
+    id: "thread-security",
+    name: "Thread Security / TSE",
+    category: "Full-Stack & Security",
+    status: "Live",
+    thumbnail: "/TSE%20Design.svg",
+    thumbnailAlt: "Thread Security / TSE platform design preview",
+    liveUrl: "https://threadsecurity.org/",
+    codeUrl: null,
+    summary:
+      "Web platform and product interface for Thread Security, covering service discovery, cloud integrations, and user-facing workflows.",
+    problem:
+      "Security services and learning workflows need a clear, responsive web presence connected to backend APIs and cloud tooling.",
+    role: "Full-Stack Developer",
+    stack: ["React", "Node.js", "Express", "Google Cloud (GCP)", "OAuth 2.0"],
+    diagram: [
+      { label: "Frontend", detail: "React UI" },
+      { label: "API Layer", detail: "Node.js / Express" },
+      { label: "Cloud & Auth", detail: "GCP & OAuth 2.0" },
+    ],
+    results: [
+      "Built and maintained full-stack interfaces and integrations for Thread Security.",
+      "Design preview shown from public/TSE Design.svg.",
+    ],
+    needsFromOwner: "Confirm whether authentic.threadsecurity.org is back online before re-adding any link.",
   },
 ];
 
@@ -159,7 +189,18 @@ export const achievements = [
   {
     title: "ISTE Best Student Award (2026)",
     issuer: "Indian Society for Technical Education (ISTE)",
-    detail: "Recognized at the ISTE Student Convention 2026 hosted by MIET, Jammu.",
+    date: "18–19 September 2026",
+    detail: "Recognized at the ISTE Student Convention 2026 hosted by Model Institute of Engineering & Technology (Autonomous), Jammu.",
+    images: [
+      {
+        src: "/achievements/iste-award-2026.jpg",
+        alt: "Kunal Sharma receiving the ISTE Best Student Award 2026 certificate and trophy at MIET Jammu",
+      },
+      {
+        src: "/achievements/iste-convention-2026.jpg",
+        alt: "Group photo of awardees at the ISTE Student Convention 2026 at MIET Jammu",
+      },
+    ],
   },
   {
     title: "Hackathon Organizer & Student Coordinator",

@@ -16,7 +16,7 @@ const App = () => {
     <MotionConfig reducedMotion='user'>
       <BrowserRouter>
         <ScrollToTop />
-        <div className='min-h-screen flex flex-col bg-[#09090B] text-[#FAFAFA]'>
+        <div className='min-h-screen flex flex-col bg-[#0C0B0E] text-[#F5F3F7]'>
           <Navbar />
           <main className='flex-grow'>
             <Routes>

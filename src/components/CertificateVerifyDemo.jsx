@@ -112,7 +112,7 @@ const CertificateVerifyDemo = () => {
   };
 
   const renderStepIcon = (status) => {
-    if (status === "pass") return <CheckCircle2 className='w-4 h-4 text-[#10B981] shrink-0' />;
+    if (status === "pass") return <CheckCircle2 className='w-4 h-4 text-[#D6A8D8] shrink-0' />;
     if (status === "fail") return <XCircle className='w-4 h-4 text-red-400 shrink-0' />;
     if (status === "warn") return <AlertTriangle className='w-4 h-4 text-amber-400 shrink-0' />;
     return <span className='w-4 h-4 rounded-full border border-[#3F3F46] shrink-0' />;
@@ -120,19 +120,19 @@ const CertificateVerifyDemo = () => {
 
   return (
     <div className='card-surface rounded-2xl p-6 sm:p-8 space-y-6'>
-      <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#27272A]'>
+      <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#2A2630]'>
         <div className='flex items-center gap-3'>
-          <div className='w-9 h-9 rounded-lg bg-[#10B981]/10 border border-[#10B981]/25 flex items-center justify-center text-[#10B981]'>
+          <div className='w-9 h-9 rounded-lg bg-[#D6A8D8]/10 border border-[#D6A8D8]/25 flex items-center justify-center text-[#D6A8D8]'>
             <ShieldCheck className='w-5 h-5' />
           </div>
           <div>
-            <h3 className='text-lg font-bold text-[#FAFAFA]'>Verify a Certificate</h3>
-            <p className='text-xs font-mono text-[#A1A1AA]'>
+            <h3 className='text-lg font-bold text-[#F5F3F7]'>Verify a Certificate</h3>
+            <p className='text-xs font-mono text-[#9E96A6]'>
               Interactive demo using local dummy data (not a live backend)
             </p>
           </div>
         </div>
-        <span className='text-[11px] font-mono uppercase tracking-wider text-[#10B981] border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 rounded w-fit'>
+        <span className='text-[11px] font-mono uppercase tracking-wider text-[#D6A8D8] border border-[#D6A8D8]/30 bg-[#D6A8D8]/10 px-2.5 py-1 rounded w-fit'>
           Demo Only
         </span>
       </div>
@@ -155,13 +155,13 @@ const CertificateVerifyDemo = () => {
             value={certId}
             onChange={(e) => setCertId(e.target.value)}
             placeholder='DEMO-2026-0142'
-            className='flex-1 px-4 py-2.5 rounded-lg bg-[#09090B] border border-[#27272A] text-[#FAFAFA] font-mono text-sm placeholder:text-[#52525B] focus:border-[#10B981]'
+            className='flex-1 px-4 py-2.5 rounded-lg bg-[#0C0B0E] border border-[#2A2630] text-[#F5F3F7] font-mono text-sm placeholder:text-[#52525B] focus:border-[#D6A8D8]'
           />
           <div className='flex gap-2'>
             <button
               type='submit'
               disabled={running}
-              className='px-5 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#09090B] font-semibold text-sm transition-colors disabled:opacity-60'
+              className='px-5 py-2.5 rounded-lg bg-[#D6A8D8] hover:bg-[#E6C6E8] text-[#0C0B0E] font-semibold text-sm transition-colors disabled:opacity-60'
             >
               {running ? "Checking..." : "Run Checks"}
             </button>
@@ -170,7 +170,7 @@ const CertificateVerifyDemo = () => {
                 type='button'
                 onClick={reset}
                 aria-label='Reset demo'
-                className='px-3 py-2.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#D4D4D8] border border-[#27272A] transition-colors'
+                className='px-3 py-2.5 rounded-lg bg-[#1C1920] hover:bg-[#2A2630] text-[#DDD6E3] border border-[#2A2630] transition-colors'
               >
                 <RotateCcw className='w-4 h-4' />
               </button>
@@ -185,7 +185,7 @@ const CertificateVerifyDemo = () => {
               key={sample.id}
               type='button'
               onClick={() => runVerification(sample.id)}
-              className='text-xs font-mono px-2.5 py-1 rounded bg-[#18181B] border border-[#27272A] text-[#D4D4D8] hover:border-[#10B981]/50 hover:text-[#FAFAFA] transition-colors'
+              className='text-xs font-mono px-2.5 py-1 rounded bg-[#1C1920] border border-[#2A2630] text-[#DDD6E3] hover:border-[#D6A8D8]/50 hover:text-[#F5F3F7] transition-colors'
             >
               {sample.id} ({sample.label})
             </button>
@@ -202,8 +202,8 @@ const CertificateVerifyDemo = () => {
               key={meta.key}
               className={`p-4 rounded-xl border transition-colors ${
                 live
-                  ? "bg-[#18181B] border-[#3F3F46]"
-                  : "bg-[#09090B] border-[#27272A]"
+                  ? "bg-[#1C1920] border-[#3F3F46]"
+                  : "bg-[#0C0B0E] border-[#2A2630]"
               }`}
             >
               <div className='flex items-center justify-between gap-2 mb-1.5'>
@@ -212,8 +212,8 @@ const CertificateVerifyDemo = () => {
                 </span>
                 {live ? renderStepIcon(live.status) : <span className='w-4 h-4' />}
               </div>
-              <p className='text-sm font-semibold text-[#FAFAFA]'>{meta.label}</p>
-              <p className='text-xs text-[#A1A1AA] mt-1 leading-relaxed'>
+              <p className='text-sm font-semibold text-[#F5F3F7]'>{meta.label}</p>
+              <p className='text-xs text-[#9E96A6] mt-1 leading-relaxed'>
                 {live ? live.message : meta.detail}
               </p>
             </li>
@@ -232,16 +232,16 @@ const CertificateVerifyDemo = () => {
             transition={{ duration: 0.25 }}
             className={`p-4 rounded-xl border text-sm space-y-1 ${
               result.state === "valid"
-                ? "bg-[#10B981]/10 border-[#10B981]/35 text-[#FAFAFA]"
+                ? "bg-[#D6A8D8]/10 border-[#D6A8D8]/35 text-[#F5F3F7]"
                 : result.state === "revoked" || result.state === "expired"
-                ? "bg-amber-500/10 border-amber-500/35 text-[#FAFAFA]"
-                : "bg-red-500/10 border-red-500/35 text-[#FAFAFA]"
+                ? "bg-amber-500/10 border-amber-500/35 text-[#F5F3F7]"
+                : "bg-red-500/10 border-red-500/35 text-[#F5F3F7]"
             }`}
           >
             <p className='font-semibold'>{result.title}</p>
-            <p className='text-xs text-[#D4D4D8]'>{result.summary}</p>
+            <p className='text-xs text-[#DDD6E3]'>{result.summary}</p>
             {result.record && (
-              <p className='text-xs font-mono text-[#A1A1AA] pt-1'>
+              <p className='text-xs font-mono text-[#9E96A6] pt-1'>
                 Program: {result.record.program} · Holder: {result.record.holder}
               </p>
             )}

@@ -68,11 +68,11 @@ const ContactPage = () => {
   return (
     <div className='max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-16 space-y-12'>
       <div className='max-w-2xl space-y-3'>
-        <p className='text-xs font-mono text-[#10B981] uppercase tracking-widest'>Contact</p>
-        <h1 className='text-3xl sm:text-4xl font-extrabold text-[#FAFAFA] tracking-tight'>
+        <p className='text-xs font-mono text-[#D6A8D8] uppercase tracking-widest'>Contact</p>
+        <h1 className='text-3xl sm:text-4xl font-extrabold text-[#F5F3F7] tracking-tight'>
           Get in touch
         </h1>
-        <p className='text-base text-[#A1A1AA] leading-relaxed'>
+        <p className='text-base text-[#9E96A6] leading-relaxed'>
           Reach out for full-stack developer roles, project work, or technical discussions.
         </p>
       </div>
@@ -82,9 +82,9 @@ const ContactPage = () => {
           href={`mailto:${personalInfo.email}`}
           className='card-interactive rounded-xl p-5 space-y-2'
         >
-          <Mail className='w-5 h-5 text-[#10B981]' />
+          <Mail className='w-5 h-5 text-[#D6A8D8]' />
           <p className='text-xs font-mono text-[#71717A] uppercase'>Email</p>
-          <p className='text-sm font-medium text-[#FAFAFA] truncate'>{personalInfo.email}</p>
+          <p className='text-sm font-medium text-[#F5F3F7] truncate'>{personalInfo.email}</p>
         </a>
 
         <a
@@ -93,9 +93,9 @@ const ContactPage = () => {
           rel='noopener noreferrer'
           className='card-interactive rounded-xl p-5 space-y-2'
         >
-          <GithubIcon className='w-5 h-5 text-[#10B981]' />
+          <GithubIcon className='w-5 h-5 text-[#D6A8D8]' />
           <p className='text-xs font-mono text-[#71717A] uppercase'>GitHub</p>
-          <p className='text-sm font-medium text-[#FAFAFA] inline-flex items-center gap-1'>
+          <p className='text-sm font-medium text-[#F5F3F7] inline-flex items-center gap-1'>
             @Kunnalcodes <ArrowUpRight className='w-3.5 h-3.5' />
           </p>
         </a>
@@ -106,27 +106,27 @@ const ContactPage = () => {
           rel='noopener noreferrer'
           className='card-interactive rounded-xl p-5 space-y-2'
         >
-          <LinkedinIcon className='w-5 h-5 text-[#10B981]' />
+          <LinkedinIcon className='w-5 h-5 text-[#D6A8D8]' />
           <p className='text-xs font-mono text-[#71717A] uppercase'>LinkedIn</p>
-          <p className='text-sm font-medium text-[#FAFAFA] inline-flex items-center gap-1'>
+          <p className='text-sm font-medium text-[#F5F3F7] inline-flex items-center gap-1'>
             Kunal Sharma <ArrowUpRight className='w-3.5 h-3.5' />
           </p>
         </a>
       </div>
 
       <div className='card-surface rounded-2xl p-6 sm:p-8 max-w-2xl space-y-5'>
-        <h2 className='text-lg font-bold text-[#FAFAFA]'>Send a message</h2>
+        <h2 className='text-lg font-bold text-[#F5F3F7]'>Send a message</h2>
 
         {status.message && (
           <div
             className={`p-3.5 rounded-lg border text-sm flex items-center gap-2.5 ${
               status.type === "success"
-                ? "bg-[#10B981]/10 border-[#10B981]/30 text-[#FAFAFA]"
-                : "bg-amber-500/10 border-amber-500/30 text-[#FAFAFA]"
+                ? "bg-[#D6A8D8]/10 border-[#D6A8D8]/30 text-[#F5F3F7]"
+                : "bg-amber-500/10 border-amber-500/30 text-[#F5F3F7]"
             }`}
           >
             {status.type === "success" ? (
-              <CheckCircle2 className='w-4 h-4 text-[#10B981] shrink-0' />
+              <CheckCircle2 className='w-4 h-4 text-[#D6A8D8] shrink-0' />
             ) : (
               <AlertCircle className='w-4 h-4 text-amber-400 shrink-0' />
             )}
@@ -137,7 +137,7 @@ const ContactPage = () => {
         <form ref={formRef} onSubmit={handleSubmit} className='space-y-4'>
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
             <div>
-              <label htmlFor='contact-name' className='block text-xs font-mono text-[#A1A1AA] mb-1.5'>
+              <label htmlFor='contact-name' className='block text-xs font-mono text-[#9E96A6] mb-1.5'>
                 Name *
               </label>
               <input
@@ -147,11 +147,11 @@ const ContactPage = () => {
                 value={form.name}
                 onChange={handleChange}
                 required
-                className='w-full px-3.5 py-2.5 rounded-lg bg-[#09090B] border border-[#27272A] text-sm text-[#FAFAFA] focus:border-[#10B981]'
+                className='w-full px-3.5 py-2.5 rounded-lg bg-[#0C0B0E] border border-[#2A2630] text-sm text-[#F5F3F7] focus:border-[#D6A8D8]'
               />
             </div>
             <div>
-              <label htmlFor='contact-email' className='block text-xs font-mono text-[#A1A1AA] mb-1.5'>
+              <label htmlFor='contact-email' className='block text-xs font-mono text-[#9E96A6] mb-1.5'>
                 Email *
               </label>
               <input
@@ -161,13 +161,13 @@ const ContactPage = () => {
                 value={form.email}
                 onChange={handleChange}
                 required
-                className='w-full px-3.5 py-2.5 rounded-lg bg-[#09090B] border border-[#27272A] text-sm text-[#FAFAFA] focus:border-[#10B981]'
+                className='w-full px-3.5 py-2.5 rounded-lg bg-[#0C0B0E] border border-[#2A2630] text-sm text-[#F5F3F7] focus:border-[#D6A8D8]'
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor='contact-subject' className='block text-xs font-mono text-[#A1A1AA] mb-1.5'>
+            <label htmlFor='contact-subject' className='block text-xs font-mono text-[#9E96A6] mb-1.5'>
               Subject
             </label>
             <input
@@ -176,12 +176,12 @@ const ContactPage = () => {
               name='subject'
               value={form.subject}
               onChange={handleChange}
-              className='w-full px-3.5 py-2.5 rounded-lg bg-[#09090B] border border-[#27272A] text-sm text-[#FAFAFA] focus:border-[#10B981]'
+              className='w-full px-3.5 py-2.5 rounded-lg bg-[#0C0B0E] border border-[#2A2630] text-sm text-[#F5F3F7] focus:border-[#D6A8D8]'
             />
           </div>
 
           <div>
-            <label htmlFor='contact-message' className='block text-xs font-mono text-[#A1A1AA] mb-1.5'>
+            <label htmlFor='contact-message' className='block text-xs font-mono text-[#9E96A6] mb-1.5'>
               Message *
             </label>
             <textarea
@@ -191,7 +191,7 @@ const ContactPage = () => {
               value={form.message}
               onChange={handleChange}
               required
-              className='w-full px-3.5 py-2.5 rounded-lg bg-[#09090B] border border-[#27272A] text-sm text-[#FAFAFA] resize-none focus:border-[#10B981]'
+              className='w-full px-3.5 py-2.5 rounded-lg bg-[#0C0B0E] border border-[#2A2630] text-sm text-[#F5F3F7] resize-none focus:border-[#D6A8D8]'
             />
           </div>
 
@@ -199,7 +199,7 @@ const ContactPage = () => {
             <button
               type='submit'
               disabled={loading}
-              className='px-5 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#09090B] font-semibold text-sm inline-flex items-center gap-2 transition-colors disabled:opacity-60'
+              className='px-5 py-2.5 rounded-lg bg-[#D6A8D8] hover:bg-[#E6C6E8] text-[#0C0B0E] font-semibold text-sm inline-flex items-center gap-2 transition-colors disabled:opacity-60'
             >
               <Send className='w-4 h-4' />
               <span>{loading ? "Sending..." : "Send Message"}</span>
@@ -207,7 +207,7 @@ const ContactPage = () => {
 
             <a
               href={mailtoLink}
-              className='px-4 py-2.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#D4D4D8] border border-[#27272A] text-sm font-mono inline-flex items-center gap-1.5 transition-colors'
+              className='px-4 py-2.5 rounded-lg bg-[#1C1920] hover:bg-[#2A2630] text-[#DDD6E3] border border-[#2A2630] text-sm font-mono inline-flex items-center gap-1.5 transition-colors'
             >
               <span>Open Mail App</span>
               <ArrowUpRight className='w-3.5 h-3.5' />

@@ -42,15 +42,15 @@ const ProjectCaseModal = ({ project, onClose }) => {
       onClick={onClose}
     >
       <div
-        className='w-full max-w-2xl bg-[#111114] border border-[#27272A] rounded-2xl p-6 sm:p-8 space-y-6 my-auto'
+        className='w-full max-w-2xl bg-[#141217] border border-[#2A2630] rounded-2xl p-6 sm:p-8 space-y-6 my-auto'
         onClick={(e) => e.stopPropagation()}
       >
-        <div className='flex items-start justify-between gap-4 border-b border-[#27272A] pb-4'>
+        <div className='flex items-start justify-between gap-4 border-b border-[#2A2630] pb-4'>
           <div>
-            <p className='text-xs font-mono text-[#10B981] uppercase tracking-wider'>
+            <p className='text-xs font-mono text-[#D6A8D8] uppercase tracking-wider'>
               {project.category} · {project.status}
             </p>
-            <h2 id='case-study-title' className='text-2xl font-bold text-[#FAFAFA] mt-1'>
+            <h2 id='case-study-title' className='text-2xl font-bold text-[#F5F3F7] mt-1'>
               {project.name}
             </h2>
           </div>
@@ -58,36 +58,45 @@ const ProjectCaseModal = ({ project, onClose }) => {
             type='button'
             onClick={onClose}
             aria-label='Close case study'
-            className='p-2 rounded-lg border border-[#27272A] text-[#A1A1AA] hover:text-[#FAFAFA]'
+            className='p-2 rounded-lg border border-[#2A2630] text-[#9E96A6] hover:text-[#F5F3F7]'
           >
             <X className='w-4 h-4' />
           </button>
         </div>
 
-        <div className='space-y-4 text-sm text-[#D4D4D8] leading-relaxed'>
+        <div className='space-y-4 text-sm text-[#DDD6E3] leading-relaxed'>
+          {project.thumbnail && (
+            <div className='rounded-xl overflow-hidden border border-[#2A2630] bg-[#0C0B0E] aspect-[16/10]'>
+              <img
+                src={project.thumbnail}
+                alt={project.thumbnailAlt || `${project.name} preview`}
+                className='w-full h-full object-cover'
+              />
+            </div>
+          )}
           <div>
-            <h3 className='text-xs font-mono uppercase tracking-wider text-[#A1A1AA] mb-1'>
+            <h3 className='text-xs font-mono uppercase tracking-wider text-[#9E96A6] mb-1'>
               Problem
             </h3>
             <p>{project.problem}</p>
           </div>
 
           <div>
-            <h3 className='text-xs font-mono uppercase tracking-wider text-[#A1A1AA] mb-1'>
+            <h3 className='text-xs font-mono uppercase tracking-wider text-[#9E96A6] mb-1'>
               My Role
             </h3>
             <p>{project.role}</p>
           </div>
 
           <div>
-            <h3 className='text-xs font-mono uppercase tracking-wider text-[#A1A1AA] mb-2'>
+            <h3 className='text-xs font-mono uppercase tracking-wider text-[#9E96A6] mb-2'>
               Stack
             </h3>
             <div className='flex flex-wrap gap-2'>
               {project.stack.map((tech) => (
                 <span
                   key={tech}
-                  className='text-xs font-mono px-2.5 py-1 rounded bg-[#18181B] border border-[#27272A] text-[#FAFAFA]'
+                  className='text-xs font-mono px-2.5 py-1 rounded bg-[#1C1920] border border-[#2A2630] text-[#F5F3F7]'
                 >
                   {tech}
                 </span>
@@ -96,18 +105,18 @@ const ProjectCaseModal = ({ project, onClose }) => {
           </div>
 
           <div>
-            <h3 className='text-xs font-mono uppercase tracking-wider text-[#A1A1AA] mb-2'>
+            <h3 className='text-xs font-mono uppercase tracking-wider text-[#9E96A6] mb-2'>
               Architecture Flow
             </h3>
             <div className='flex flex-wrap items-center gap-2'>
               {project.diagram.map((node, i) => (
                 <React.Fragment key={node.label}>
-                  <div className='px-3 py-2 rounded-lg bg-[#09090B] border border-[#27272A] text-xs font-mono'>
-                    <span className='text-[#FAFAFA] font-semibold block'>{node.label}</span>
-                    <span className='text-[#A1A1AA] text-[11px]'>{node.detail}</span>
+                  <div className='px-3 py-2 rounded-lg bg-[#0C0B0E] border border-[#2A2630] text-xs font-mono'>
+                    <span className='text-[#F5F3F7] font-semibold block'>{node.label}</span>
+                    <span className='text-[#9E96A6] text-[11px]'>{node.detail}</span>
                   </div>
                   {i < project.diagram.length - 1 && (
-                    <span className='text-[#10B981] font-mono text-xs'>→</span>
+                    <span className='text-[#D6A8D8] font-mono text-xs'>→</span>
                   )}
                 </React.Fragment>
               ))}
@@ -115,10 +124,10 @@ const ProjectCaseModal = ({ project, onClose }) => {
           </div>
 
           <div>
-            <h3 className='text-xs font-mono uppercase tracking-wider text-[#A1A1AA] mb-1'>
+            <h3 className='text-xs font-mono uppercase tracking-wider text-[#9E96A6] mb-1'>
               Results
             </h3>
-            <ul className='list-disc pl-5 space-y-1 text-[#D4D4D8]'>
+            <ul className='list-disc pl-5 space-y-1 text-[#DDD6E3]'>
               {project.results.map((r) => (
                 <li key={r}>{r}</li>
               ))}
@@ -126,13 +135,13 @@ const ProjectCaseModal = ({ project, onClose }) => {
           </div>
         </div>
 
-        <div className='pt-4 border-t border-[#27272A] flex flex-wrap items-center gap-3'>
+        <div className='pt-4 border-t border-[#2A2630] flex flex-wrap items-center gap-3'>
           {project.liveUrl && (
             <a
               href={project.liveUrl}
               target='_blank'
               rel='noopener noreferrer'
-              className='px-4 py-2 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#09090B] font-semibold text-sm inline-flex items-center gap-1.5 transition-colors'
+              className='px-4 py-2 rounded-lg bg-[#D6A8D8] hover:bg-[#E6C6E8] text-[#0C0B0E] font-semibold text-sm inline-flex items-center gap-1.5 transition-colors'
             >
               <span>Live Site</span>
               <ArrowUpRight className='w-4 h-4' />
@@ -143,7 +152,7 @@ const ProjectCaseModal = ({ project, onClose }) => {
               href={project.codeUrl}
               target='_blank'
               rel='noopener noreferrer'
-              className='px-4 py-2 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#FAFAFA] border border-[#27272A] font-medium text-sm inline-flex items-center gap-1.5 transition-colors'
+              className='px-4 py-2 rounded-lg bg-[#1C1920] hover:bg-[#2A2630] text-[#F5F3F7] border border-[#2A2630] font-medium text-sm inline-flex items-center gap-1.5 transition-colors'
             >
               <GithubIcon className='w-4 h-4' />
               <span>Code</span>
@@ -173,16 +182,16 @@ const Home = ({ initialSection }) => {
       {/* Hero: visible immediately without hiding text before scripts */}
       <section className='grid grid-cols-1 lg:grid-cols-12 gap-10 items-center'>
         <div className='lg:col-span-7 space-y-5'>
-          <p className='text-xs font-mono text-[#10B981] uppercase tracking-widest'>
+          <p className='text-xs font-mono text-[#D6A8D8] uppercase tracking-widest'>
             {personalInfo.location}
           </p>
-          <h1 className='text-4xl sm:text-5xl font-extrabold tracking-tight text-[#FAFAFA] leading-tight'>
+          <h1 className='text-4xl sm:text-5xl font-extrabold tracking-tight text-[#F5F3F7] leading-tight'>
             {personalInfo.name}
           </h1>
-          <p className='text-lg sm:text-xl font-medium text-[#D4D4D8]'>
+          <p className='text-lg sm:text-xl font-medium text-[#DDD6E3]'>
             {personalInfo.roleLine}
           </p>
-          <p className='text-base text-[#A1A1AA] max-w-xl leading-relaxed'>
+          <p className='text-base text-[#9E96A6] max-w-xl leading-relaxed'>
             {personalInfo.summary}
           </p>
 
@@ -191,7 +200,7 @@ const Home = ({ initialSection }) => {
               href={personalInfo.resumePath}
               target='_blank'
               rel='noopener noreferrer'
-              className='px-5 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#09090B] font-semibold text-sm inline-flex items-center gap-2 transition-colors'
+              className='px-5 py-2.5 rounded-lg bg-[#D6A8D8] hover:bg-[#E6C6E8] text-[#0C0B0E] font-semibold text-sm inline-flex items-center gap-2 transition-colors'
             >
               <FileText className='w-4 h-4' />
               <span>Resume (PDF)</span>
@@ -201,7 +210,7 @@ const Home = ({ initialSection }) => {
               href={personalInfo.github}
               target='_blank'
               rel='noopener noreferrer'
-              className='px-5 py-2.5 rounded-lg bg-[#111114] hover:bg-[#18181B] text-[#FAFAFA] border border-[#27272A] font-medium text-sm inline-flex items-center gap-2 transition-colors'
+              className='px-5 py-2.5 rounded-lg bg-[#141217] hover:bg-[#1C1920] text-[#F5F3F7] border border-[#2A2630] font-medium text-sm inline-flex items-center gap-2 transition-colors'
             >
               <GithubIcon className='w-4 h-4' />
               <span>GitHub</span>
@@ -209,9 +218,9 @@ const Home = ({ initialSection }) => {
 
             <Link
               to='/contact'
-              className='px-5 py-2.5 rounded-lg bg-[#111114] hover:bg-[#18181B] text-[#FAFAFA] border border-[#27272A] font-medium text-sm inline-flex items-center gap-2 transition-colors'
+              className='px-5 py-2.5 rounded-lg bg-[#141217] hover:bg-[#1C1920] text-[#F5F3F7] border border-[#2A2630] font-medium text-sm inline-flex items-center gap-2 transition-colors'
             >
-              <Mail className='w-4 h-4 text-[#10B981]' />
+              <Mail className='w-4 h-4 text-[#D6A8D8]' />
               <span>Contact</span>
             </Link>
           </div>
@@ -221,7 +230,7 @@ const Home = ({ initialSection }) => {
         <div className='lg:col-span-5'>
           <Suspense
             fallback={
-              <div className='w-full h-[260px] sm:h-[340px] lg:h-[400px] rounded-2xl bg-[#111114] border border-[#27272A] flex items-center justify-center'>
+              <div className='w-full h-[260px] sm:h-[340px] lg:h-[400px] rounded-2xl bg-[#141217] border border-[#2A2630] flex items-center justify-center'>
                 <span className='canvas-loader' aria-label='Loading preview' />
               </div>
             }
@@ -234,34 +243,44 @@ const Home = ({ initialSection }) => {
       {/* Featured Projects (3 only, shown once, plain text cards) */}
       <motion.section id='projects' {...revealProps} className='scroll-mt-24 space-y-8'>
         <div>
-          <p className='text-xs font-mono text-[#10B981] uppercase tracking-widest mb-2'>
+          <p className='text-xs font-mono text-[#D6A8D8] uppercase tracking-widest mb-2'>
             Featured Work
           </p>
-          <h2 className='text-2xl sm:text-3xl font-bold text-[#FAFAFA] tracking-tight'>
+          <h2 className='text-2xl sm:text-3xl font-bold text-[#F5F3F7] tracking-tight'>
             Selected Projects
           </h2>
         </div>
 
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
           {featuredProjects.map((project) => (
             <article
               key={project.id}
               className='card-interactive rounded-2xl p-6 flex flex-col justify-between space-y-5'
             >
               <div className='space-y-3'>
+                {project.thumbnail && (
+                  <div className='rounded-xl overflow-hidden border border-[#2A2630] bg-[#0C0B0E] aspect-[16/10] mb-4'>
+                    <img
+                      src={project.thumbnail}
+                      alt={project.thumbnailAlt || `${project.name} preview`}
+                      loading='lazy'
+                      className='w-full h-full object-cover'
+                    />
+                  </div>
+                )}
                 <div className='flex items-center justify-between text-xs font-mono'>
-                  <span className='text-[#10B981]'>{project.category}</span>
-                  <span className='text-[#A1A1AA]'>{project.status}</span>
+                  <span className='text-[#D6A8D8]'>{project.category}</span>
+                  <span className='text-[#9E96A6]'>{project.status}</span>
                 </div>
 
-                <h3 className='text-xl font-bold text-[#FAFAFA]'>{project.name}</h3>
-                <p className='text-sm text-[#A1A1AA] leading-relaxed'>{project.summary}</p>
+                <h3 className='text-xl font-bold text-[#F5F3F7]'>{project.name}</h3>
+                <p className='text-sm text-[#9E96A6] leading-relaxed'>{project.summary}</p>
 
                 <div className='flex flex-wrap gap-1.5 pt-1'>
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className='text-[11px] font-mono px-2 py-0.5 rounded bg-[#18181B] border border-[#27272A] text-[#D4D4D8]'
+                      className='text-[11px] font-mono px-2 py-0.5 rounded bg-[#1C1920] border border-[#2A2630] text-[#DDD6E3]'
                     >
                       {tech}
                     </span>
@@ -269,11 +288,11 @@ const Home = ({ initialSection }) => {
                 </div>
               </div>
 
-              <div className='pt-4 border-t border-[#27272A] flex items-center justify-between gap-3'>
+              <div className='pt-4 border-t border-[#2A2630] flex items-center justify-between gap-3'>
                 <button
                   type='button'
                   onClick={() => setSelectedProject(project)}
-                  className='text-xs font-mono font-semibold text-[#FAFAFA] hover:text-[#10B981] transition-colors'
+                  className='text-xs font-mono font-semibold text-[#F5F3F7] hover:text-[#D6A8D8] transition-colors'
                 >
                   Case study
                 </button>
@@ -281,7 +300,7 @@ const Home = ({ initialSection }) => {
                   href={project.liveUrl}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='text-xs font-mono font-semibold text-[#10B981] hover:text-[#34D399] inline-flex items-center gap-1 transition-colors'
+                  className='text-xs font-mono font-semibold text-[#D6A8D8] hover:text-[#E6C6E8] inline-flex items-center gap-1 transition-colors'
                 >
                   <span>Live</span>
                   <ArrowUpRight className='w-3.5 h-3.5' />
@@ -295,10 +314,10 @@ const Home = ({ initialSection }) => {
       {/* Signature Interactive Element: Certificate Verify Demo */}
       <motion.section id='verify-demo' {...revealProps} className='scroll-mt-24 space-y-6'>
         <div>
-          <p className='text-xs font-mono text-[#10B981] uppercase tracking-widest mb-2'>
+          <p className='text-xs font-mono text-[#D6A8D8] uppercase tracking-widest mb-2'>
             Signature Demo
           </p>
-          <h2 className='text-2xl sm:text-3xl font-bold text-[#FAFAFA] tracking-tight'>
+          <h2 className='text-2xl sm:text-3xl font-bold text-[#F5F3F7] tracking-tight'>
             Certificate Verification Flow
           </h2>
         </div>
@@ -308,10 +327,10 @@ const Home = ({ initialSection }) => {
       {/* Experience */}
       <motion.section id='experience' {...revealProps} className='scroll-mt-24 space-y-8'>
         <div>
-          <p className='text-xs font-mono text-[#10B981] uppercase tracking-widest mb-2'>
+          <p className='text-xs font-mono text-[#D6A8D8] uppercase tracking-widest mb-2'>
             Career &amp; Education
           </p>
-          <h2 className='text-2xl sm:text-3xl font-bold text-[#FAFAFA] tracking-tight'>
+          <h2 className='text-2xl sm:text-3xl font-bold text-[#F5F3F7] tracking-tight'>
             Experience
           </h2>
         </div>
@@ -321,14 +340,14 @@ const Home = ({ initialSection }) => {
             <div key={item.company} className='card-surface rounded-2xl p-6 space-y-3'>
               <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-1'>
                 <div>
-                  <h3 className='text-lg font-bold text-[#FAFAFA]'>{item.company}</h3>
-                  <p className='text-sm text-[#10B981]'>{item.role}</p>
+                  <h3 className='text-lg font-bold text-[#F5F3F7]'>{item.company}</h3>
+                  <p className='text-sm text-[#D6A8D8]'>{item.role}</p>
                 </div>
-                <span className='text-xs font-mono text-[#A1A1AA]'>{item.period}</span>
+                <span className='text-xs font-mono text-[#9E96A6]'>{item.period}</span>
               </div>
-              <p className='text-sm text-[#A1A1AA] leading-relaxed'>{item.summary}</p>
+              <p className='text-sm text-[#9E96A6] leading-relaxed'>{item.summary}</p>
               {item.highlights.length > 0 && (
-                <ul className='list-disc pl-5 space-y-1.5 text-sm text-[#D4D4D8]'>
+                <ul className='list-disc pl-5 space-y-1.5 text-sm text-[#DDD6E3]'>
                   {item.highlights.map((h) => (
                     <li key={h}>{h}</li>
                   ))}
@@ -339,11 +358,11 @@ const Home = ({ initialSection }) => {
 
           <div className='card-surface rounded-2xl p-6 space-y-1'>
             <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-1'>
-              <h3 className='text-base font-bold text-[#FAFAFA]'>{education.degree}</h3>
-              <span className='text-xs font-mono text-[#A1A1AA]'>{education.period}</span>
+              <h3 className='text-base font-bold text-[#F5F3F7]'>{education.degree}</h3>
+              <span className='text-xs font-mono text-[#9E96A6]'>{education.period}</span>
             </div>
-            <p className='text-sm text-[#10B981]'>{education.institution}</p>
-            <p className='text-sm text-[#A1A1AA] pt-1'>{education.details}</p>
+            <p className='text-sm text-[#D6A8D8]'>{education.institution}</p>
+            <p className='text-sm text-[#9E96A6] pt-1'>{education.details}</p>
           </div>
         </div>
       </motion.section>
@@ -351,10 +370,10 @@ const Home = ({ initialSection }) => {
       {/* Skills */}
       <motion.section id='skills' {...revealProps} className='scroll-mt-24 space-y-8'>
         <div>
-          <p className='text-xs font-mono text-[#10B981] uppercase tracking-widest mb-2'>
+          <p className='text-xs font-mono text-[#D6A8D8] uppercase tracking-widest mb-2'>
             Toolkit
           </p>
-          <h2 className='text-2xl sm:text-3xl font-bold text-[#FAFAFA] tracking-tight'>
+          <h2 className='text-2xl sm:text-3xl font-bold text-[#F5F3F7] tracking-tight'>
             Skills
           </h2>
         </div>
@@ -362,12 +381,12 @@ const Home = ({ initialSection }) => {
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'>
           {skillGroups.map((group) => (
             <div key={group.group} className='card-surface rounded-2xl p-5 space-y-3'>
-              <h3 className='text-sm font-semibold text-[#FAFAFA]'>{group.group}</h3>
+              <h3 className='text-sm font-semibold text-[#F5F3F7]'>{group.group}</h3>
               <div className='flex flex-wrap gap-1.5'>
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className='text-xs font-mono px-2.5 py-1 rounded bg-[#18181B] border border-[#27272A] text-[#D4D4D8]'
+                    className='text-xs font-mono px-2.5 py-1 rounded bg-[#1C1920] border border-[#2A2630] text-[#DDD6E3]'
                   >
                     {item}
                   </span>
@@ -381,20 +400,49 @@ const Home = ({ initialSection }) => {
       {/* Achievements */}
       <motion.section id='achievements' {...revealProps} className='scroll-mt-24 space-y-8'>
         <div>
-          <p className='text-xs font-mono text-[#10B981] uppercase tracking-widest mb-2'>
+          <p className='text-xs font-mono text-[#D6A8D8] uppercase tracking-widest mb-2'>
             Recognition
           </p>
-          <h2 className='text-2xl sm:text-3xl font-bold text-[#FAFAFA] tracking-tight'>
+          <h2 className='text-2xl sm:text-3xl font-bold text-[#F5F3F7] tracking-tight'>
             Achievements
           </h2>
         </div>
 
         <div className='grid grid-cols-1 sm:grid-cols-2 gap-5'>
           {achievements.map((item) => (
-            <div key={item.title} className='card-surface rounded-2xl p-5 space-y-1.5'>
-              <h3 className='text-base font-bold text-[#FAFAFA]'>{item.title}</h3>
-              <p className='text-xs font-mono text-[#10B981]'>{item.issuer}</p>
-              <p className='text-sm text-[#A1A1AA] pt-1 leading-relaxed'>{item.detail}</p>
+            <div
+              key={item.title}
+              className={`card-surface rounded-2xl p-5 space-y-3 ${
+                item.images?.length ? "sm:col-span-2" : ""
+              }`}
+            >
+              <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-1'>
+                <div>
+                  <h3 className='text-base font-bold text-[#F5F3F7]'>{item.title}</h3>
+                  <p className='text-xs font-mono text-[#D6A8D8]'>{item.issuer}</p>
+                </div>
+                {item.date && (
+                  <span className='text-xs font-mono text-[#9E96A6]'>{item.date}</span>
+                )}
+              </div>
+              <p className='text-sm text-[#9E96A6] leading-relaxed'>{item.detail}</p>
+              {item.images?.length > 0 && (
+                <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2'>
+                  {item.images.map((img) => (
+                    <div
+                      key={img.src}
+                      className='rounded-xl overflow-hidden border border-[#2A2630] bg-[#0C0B0E] aspect-[16/10]'
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        loading='lazy'
+                        className='w-full h-full object-cover object-top'
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -403,14 +451,14 @@ const Home = ({ initialSection }) => {
       {/* Contact CTA */}
       <motion.section {...revealProps} className='card-surface rounded-2xl p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6'>
         <div className='space-y-2'>
-          <h2 className='text-2xl font-bold text-[#FAFAFA]'>Get in touch</h2>
-          <p className='text-sm text-[#A1A1AA]'>
+          <h2 className='text-2xl font-bold text-[#F5F3F7]'>Get in touch</h2>
+          <p className='text-sm text-[#9E96A6]'>
             Open to full-stack developer roles, engineering collaborations, and product work.
           </p>
         </div>
         <Link
           to='/contact'
-          className='px-6 py-3 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#09090B] font-semibold text-sm inline-flex items-center gap-2 shrink-0 w-fit transition-colors'
+          className='px-6 py-3 rounded-lg bg-[#D6A8D8] hover:bg-[#E6C6E8] text-[#0C0B0E] font-semibold text-sm inline-flex items-center gap-2 shrink-0 w-fit transition-colors'
         >
           <Mail className='w-4 h-4' />
           <span>Contact me</span>
