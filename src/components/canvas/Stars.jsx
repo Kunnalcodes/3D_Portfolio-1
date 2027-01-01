@@ -17,11 +17,11 @@ const Stars = (props) => {
       <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
         <PointMaterial
           transparent
-          color='#db2777'
-          size={0.0028}
+          color='#a78bfa'
+          size={0.0024}
           sizeAttenuation={true}
           depthWrite={false}
-          opacity={0.45}
+          opacity={0.75}
         />
       </Points>
     </group>

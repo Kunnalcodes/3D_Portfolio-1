@@ -14,19 +14,22 @@ const Footer = () => {
   };
 
   return (
-    <footer className='w-full bg-gradient-to-b from-[#FFFDFD] via-[#FDF6F9] to-[#F7F4FD] border-t border-pink-100 pt-16 pb-12 relative z-10'>
-      <div className='max-w-7xl mx-auto px-6 sm:px-12'>
-        <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-12 border-b border-pink-100/80'>
+    <footer className='w-full bg-gradient-to-b from-[#08090E] via-[#07080D] to-[#05060A] border-t border-white/10 pt-16 pb-12 relative z-10 overflow-hidden'>
+      {/* Subtle atmospheric glow */}
+      <div className='absolute bottom-0 right-10 w-[420px] h-[320px] rounded-full bg-emerald-500/5 blur-[110px] pointer-events-none' />
+
+      <div className='max-w-7xl mx-auto px-6 sm:px-12 relative z-10'>
+        <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pb-12 border-b border-white/10'>
           {/* Left info & Navigation */}
           <div className='lg:col-span-7 space-y-8'>
             <div className='space-y-3'>
-              <h3 className='text-2xl font-black text-slate-900 tracking-tight'>
+              <h3 className='text-2xl font-black text-white tracking-tight'>
                 {personalInfo.name}
               </h3>
-              <p className='text-xs font-mono text-pink-600 font-semibold uppercase tracking-wider'>
+              <p className='text-xs font-mono text-emerald-400 font-semibold uppercase tracking-wider'>
                 {personalInfo.title}
               </p>
-              <p className='text-slate-600 text-sm max-w-md leading-relaxed'>
+              <p className='text-slate-400 text-sm max-w-md leading-relaxed'>
                 Full-Stack · AI Engineering · Cloud Services · Application Security
               </p>
               <div className='flex items-center gap-3 pt-2'>
@@ -34,7 +37,7 @@ const Footer = () => {
                   href={personalInfo.github}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='w-9 h-9 rounded-lg bg-white border border-slate-200 hover:border-pink-400 hover:text-pink-600 flex items-center justify-center text-slate-600 shadow-sm transition-colors'
+                  className='w-9 h-9 rounded-lg bg-white/5 border border-white/10 hover:border-emerald-400/60 hover:text-emerald-400 flex items-center justify-center text-slate-300 transition-colors'
                   aria-label='GitHub'
                 >
                   <GithubIcon className='w-4 h-4' />
@@ -43,7 +46,7 @@ const Footer = () => {
                   href={personalInfo.linkedin}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='w-9 h-9 rounded-lg bg-white border border-slate-200 hover:border-violet-400 hover:text-violet-600 flex items-center justify-center text-slate-600 shadow-sm transition-colors'
+                  className='w-9 h-9 rounded-lg bg-white/5 border border-white/10 hover:border-violet-400/60 hover:text-violet-400 flex items-center justify-center text-slate-300 transition-colors'
                   aria-label='LinkedIn'
                 >
                   <LinkedinIcon className='w-4 h-4' />
@@ -58,7 +61,7 @@ const Footer = () => {
                   <li key={link.title}>
                     <Link
                       to={link.path}
-                      className='text-slate-600 hover:text-pink-600 transition-colors block py-1 font-medium'
+                      className='text-slate-400 hover:text-emerald-400 transition-colors block py-1 font-medium'
                     >
                       {link.title}
                     </Link>
@@ -70,10 +73,10 @@ const Footer = () => {
 
           {/* Right 3D Model */}
           <div className='lg:col-span-5 flex flex-col items-center'>
-            <div className='w-full h-[250px] sm:h-[280px] rounded-3xl bg-white/70 border border-pink-100 shadow-card overflow-hidden relative'>
+            <div className='w-full h-[250px] sm:h-[290px] rounded-3xl obsidian-card border border-white/10 overflow-hidden relative'>
               <EarthCanvas />
             </div>
-            <span className='text-[11px] font-mono text-slate-400 mt-2.5'>
+            <span className='text-[11px] font-mono text-slate-500 mt-2.5'>
               Interactive 3D Globe · Drag to rotate
             </span>
           </div>
@@ -87,7 +90,7 @@ const Footer = () => {
 
           <button
             onClick={scrollToTop}
-            className='flex items-center gap-1.5 text-slate-600 hover:text-pink-600 font-semibold transition-colors'
+            className='flex items-center gap-1.5 text-slate-400 hover:text-emerald-400 font-semibold transition-colors'
             aria-label='Back to Top'
           >
             <span>Back to top</span>

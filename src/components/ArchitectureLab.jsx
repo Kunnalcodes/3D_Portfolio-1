@@ -16,13 +16,13 @@ const ArchitectureLab = () => {
         transition={{ duration: 0.5 }}
         className='max-w-3xl mb-14'
       >
-        <p className='text-[11px] font-mono text-violet-700 font-semibold uppercase tracking-[0.2em] mb-2.5'>
+        <p className='text-[11px] font-mono text-blue-400 font-semibold uppercase tracking-[0.22em] mb-2.5'>
           Signature Architecture Lab
         </p>
-        <h2 className='text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight'>
+        <h2 className='text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight'>
           Architecture is where software <span className='text-brand-gradient'>becomes engineering</span>.
         </h2>
-        <p className='text-slate-600 text-base sm:text-lg mt-4 leading-relaxed'>
+        <p className='text-slate-400 text-base sm:text-lg mt-4 leading-relaxed'>
           Every system demands an intentional architectural model. Here is how I evaluate structural patterns, understanding their trade-offs, scalability limits, and real-world applicability.
         </p>
       </motion.div>
@@ -42,11 +42,11 @@ const ArchitectureLab = () => {
               onClick={() => setSelectedPattern(pat)}
               className={`p-3.5 rounded-xl text-left border transition-all ${
                 isActive
-                  ? "bg-pink-50 border-pink-400 shadow-pink-sm text-slate-900"
-                  : "bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-violet-200"
+                  ? "bg-emerald-500/15 border-emerald-400/60 shadow-emerald-sm text-white"
+                  : "bg-[#0D101B] border-white/10 text-slate-400 hover:text-white hover:border-white/25"
               }`}
             >
-              <div className={`text-[10px] font-mono mb-1 ${isActive ? "text-pink-600 font-semibold" : "text-slate-400"}`}>
+              <div className={`text-[10px] font-mono mb-1 ${isActive ? "text-emerald-400 font-semibold" : "text-slate-500"}`}>
                 {pat.number}
               </div>
               <div className='text-xs font-bold truncate'>{pat.name}</div>
@@ -63,15 +63,15 @@ const ArchitectureLab = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -12, scale: 0.99 }}
           transition={{ type: "spring", stiffness: 130, damping: 20 }}
-          className='p-8 rounded-3xl obsidian-card border border-slate-200 space-y-8'
+          className='p-8 rounded-3xl obsidian-card border border-white/10 space-y-8'
         >
           {/* Title & Flow */}
-          <div className='flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100'>
+          <div className='flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10'>
             <div>
-              <span className='text-xs font-mono text-pink-600 font-semibold uppercase tracking-wider'>
+              <span className='text-xs font-mono text-emerald-400 font-semibold uppercase tracking-wider'>
                 Pattern {selectedPattern.number}
               </span>
-              <h3 className='text-2xl sm:text-3xl font-black text-slate-900 mt-1'>
+              <h3 className='text-2xl sm:text-3xl font-black text-white mt-1'>
                 {selectedPattern.name}
               </h3>
             </div>
@@ -83,12 +83,12 @@ const ArchitectureLab = () => {
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3, delay: idx * 0.08 }}
-                    className='px-3 py-1 rounded-md bg-violet-50 border border-violet-200/70 text-xs font-mono text-violet-800'
+                    className='px-3 py-1 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-slate-200'
                   >
                     {step}
                   </motion.span>
                   {idx < selectedPattern.flow.length - 1 && (
-                    <span className='text-pink-400 font-mono text-xs'>→</span>
+                    <span className='text-emerald-400 font-mono text-xs'>→</span>
                   )}
                 </React.Fragment>
               ))}
@@ -98,12 +98,12 @@ const ArchitectureLab = () => {
           {/* Diagram & Trade-offs Grid */}
           <div className='grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
             {/* Diagram Panel */}
-            <div className='lg:col-span-6 p-6 rounded-2xl bg-slate-900 border border-slate-800 font-mono shadow-inner'>
-              <div className='flex items-center justify-between pb-3 mb-4 border-b border-slate-800 text-xs text-slate-400'>
+            <div className='lg:col-span-6 p-6 rounded-2xl bg-[#05060A] border border-white/10 font-mono shadow-inner'>
+              <div className='flex items-center justify-between pb-3 mb-4 border-b border-white/10 text-xs text-slate-500'>
                 <span>System Flow Representation</span>
-                <span className='text-violet-400 font-bold'>Topology</span>
+                <span className='text-emerald-400 font-bold'>Topology</span>
               </div>
-              <pre className='text-xs sm:text-sm text-pink-200 overflow-x-auto leading-relaxed whitespace-pre font-mono'>
+              <pre className='text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed whitespace-pre font-mono'>
                 {selectedPattern.diagram}
               </pre>
             </div>
@@ -114,13 +114,13 @@ const ArchitectureLab = () => {
                 initial={{ opacity: 0, x: 14 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.35, delay: 0.05 }}
-                className='p-4 rounded-xl bg-violet-50/70 border border-violet-100'
+                className='p-4 rounded-xl bg-white/[0.04] border border-white/10'
               >
-                <div className='flex items-center gap-2 text-xs font-mono font-semibold text-violet-700 mb-1.5'>
+                <div className='flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 mb-1.5'>
                   <Lightbulb className='w-4 h-4' />
                   <span>When to Use</span>
                 </div>
-                <p className='text-slate-700 leading-relaxed text-xs sm:text-sm'>
+                <p className='text-slate-300 leading-relaxed text-xs sm:text-sm'>
                   {selectedPattern.whenToUse}
                 </p>
               </motion.div>
@@ -129,13 +129,13 @@ const ArchitectureLab = () => {
                 initial={{ opacity: 0, x: 14 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.35, delay: 0.12 }}
-                className='p-4 rounded-xl bg-pink-50/70 border border-pink-100'
+                className='p-4 rounded-xl bg-white/[0.04] border border-white/10'
               >
-                <div className='flex items-center gap-2 text-xs font-mono font-semibold text-pink-700 mb-1.5'>
+                <div className='flex items-center gap-2 text-xs font-mono font-semibold text-blue-400 mb-1.5'>
                   <CheckCircle className='w-4 h-4' />
                   <span>Problem Solved</span>
                 </div>
-                <p className='text-slate-700 leading-relaxed text-xs sm:text-sm'>
+                <p className='text-slate-300 leading-relaxed text-xs sm:text-sm'>
                   {selectedPattern.problemSolved}
                 </p>
               </motion.div>
@@ -144,20 +144,20 @@ const ArchitectureLab = () => {
                 initial={{ opacity: 0, x: 14 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.35, delay: 0.19 }}
-                className='p-4 rounded-xl bg-slate-50 border border-slate-200/80'
+                className='p-4 rounded-xl bg-white/[0.04] border border-white/10'
               >
-                <div className='flex items-center gap-2 text-xs font-mono font-semibold text-slate-700 mb-1.5'>
-                  <AlertTriangle className='w-4 h-4 text-pink-600' />
+                <div className='flex items-center gap-2 text-xs font-mono font-semibold text-amber-400 mb-1.5'>
+                  <AlertTriangle className='w-4 h-4' />
                   <span>Architectural Trade-offs</span>
                 </div>
-                <p className='text-slate-600 leading-relaxed text-xs sm:text-sm'>
+                <p className='text-slate-300 leading-relaxed text-xs sm:text-sm'>
                   {selectedPattern.tradeoffs}
                 </p>
               </motion.div>
 
-              <div className='p-3.5 rounded-xl bg-violet-50 border border-violet-200 flex items-center justify-between'>
-                <span className='text-xs font-mono text-slate-600'>Implemented In:</span>
-                <strong className='text-xs font-mono text-violet-800'>{selectedPattern.exampleProject}</strong>
+              <div className='p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between'>
+                <span className='text-xs font-mono text-slate-300'>Implemented In:</span>
+                <strong className='text-xs font-mono text-emerald-400'>{selectedPattern.exampleProject}</strong>
               </div>
             </div>
           </div>

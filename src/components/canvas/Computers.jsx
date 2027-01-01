@@ -9,8 +9,8 @@ const Computers = ({ isMobile }) => {
 
   return (
     <mesh>
-      <hemisphereLight intensity={0.65} groundColor='#fce7f3' />
-      <ambientLight intensity={0.45} />
+      <hemisphereLight intensity={0.25} groundColor='black' />
+      <ambientLight intensity={0.2} />
       <spotLight
         position={[-20, 50, 10]}
         angle={0.12}

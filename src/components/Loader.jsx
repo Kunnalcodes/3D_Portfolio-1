@@ -17,7 +17,7 @@ const CanvasLoader = () => {
       <p
         style={{
           fontSize: 14,
-          color: "#0F172A",
+          color: "#F1F5F9",
           fontWeight: 800,
           marginTop: 40,
         }}

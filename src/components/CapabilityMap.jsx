@@ -34,26 +34,26 @@ const CapabilityMap = () => {
         className='flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12'
       >
         <div>
-          <p className='text-[11px] font-mono text-violet-700 font-semibold uppercase tracking-[0.2em] mb-2.5'>
+          <p className='text-[11px] font-mono text-emerald-400 font-semibold uppercase tracking-[0.22em] mb-2.5'>
             Technical Capabilities
           </p>
-          <h2 className='text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight'>
+          <h2 className='text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight'>
             Complete capability <span className='text-brand-gradient'>map</span>.
           </h2>
-          <p className='text-slate-600 text-base sm:text-lg mt-3 max-w-2xl leading-relaxed'>
+          <p className='text-slate-400 text-base sm:text-lg mt-3 max-w-2xl leading-relaxed'>
             A comprehensive overview of production tooling, runtime languages, cloud infrastructure, AI models, and security protocols I actively engineer with.
           </p>
         </div>
 
         {/* Live Search */}
         <div className='relative w-full md:w-72 shrink-0'>
-          <Search className='w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2' />
+          <Search className='w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2' />
           <input
             type='text'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder='Search tools (e.g. Next.js, GCP)...'
-            className='w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:border-pink-400 transition-colors shadow-sm'
+            className='w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0D101B] border border-white/10 text-white placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-emerald-400 transition-colors'
           />
         </div>
       </motion.div>
@@ -73,12 +73,12 @@ const CapabilityMap = () => {
               delay: idx * 0.06,
             }}
             whileHover={{ y: -4 }}
-            className='p-6 rounded-2xl obsidian-card border border-slate-200/80 hover:border-violet-300 transition-colors flex flex-col justify-between'
+            className='p-6 rounded-2xl obsidian-card border border-white/10 hover:border-emerald-400/40 transition-colors flex flex-col justify-between'
           >
             <div>
-              <h3 className='text-base font-bold text-slate-900 mb-4 pb-2.5 border-b border-slate-100 flex items-center justify-between'>
+              <h3 className='text-base font-bold text-white mb-4 pb-2.5 border-b border-white/10 flex items-center justify-between'>
                 <span>{category}</span>
-                <span className='text-[11px] font-mono text-pink-600 font-semibold'>
+                <span className='text-[11px] font-mono text-emerald-400 font-semibold'>
                   {filteredMap[category].length}
                 </span>
               </h3>
@@ -87,7 +87,7 @@ const CapabilityMap = () => {
                 {filteredMap[category].map((skill) => (
                   <span
                     key={skill}
-                    className='text-xs font-mono px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-slate-700 hover:text-violet-700 hover:border-violet-200 transition-colors'
+                    className='text-xs font-mono px-2.5 py-1 rounded-md bg-[#121626] border border-white/10 text-slate-300 hover:text-white hover:border-emerald-400/40 transition-colors'
                   >
                     {skill}
                   </span>

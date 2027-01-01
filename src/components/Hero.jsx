@@ -8,26 +8,26 @@ import { ComputersCanvas } from "./canvas";
 
 const Hero = () => {
   return (
-    <section className='relative w-full h-screen mx-auto overflow-hidden bg-tech-grid bg-[#FFFDFD]'>
-      {/* Soft atmospheric pink & violet ambient wash */}
-      <div className='absolute top-0 right-0 w-[520px] h-[520px] rounded-full bg-pink-200/35 blur-3xl pointer-events-none' />
-      <div className='absolute bottom-10 left-0 w-[440px] h-[440px] rounded-full bg-violet-200/35 blur-3xl pointer-events-none' />
+    <section className='relative w-full h-screen mx-auto overflow-hidden bg-tech-grid bg-[#08090E]'>
+      {/* Luminous atmospheric spotlights */}
+      <div className='absolute -top-24 right-0 w-[560px] h-[560px] rounded-full bg-emerald-500/10 blur-[120px] pointer-events-none' />
+      <div className='absolute bottom-0 left-0 w-[480px] h-[480px] rounded-full bg-violet-500/10 blur-[120px] pointer-events-none' />
 
       {/* Editorial Content Overlay */}
       <div className='absolute inset-0 top-[105px] sm:top-[120px] max-w-7xl mx-auto px-6 sm:px-12 flex flex-row items-start gap-5 pointer-events-none z-10'>
-        {/* Editorial accent line */}
+        {/* Accent indicator line */}
         <div className='flex flex-col justify-center items-center mt-4 pointer-events-auto'>
-          <div className='w-3.5 h-3.5 rounded-full bg-pink-600 ring-4 ring-pink-100' />
-          <div className='w-[2px] sm:h-72 h-36 bg-gradient-to-b from-pink-500 via-violet-500/60 to-transparent mt-1' />
+          <div className='w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_16px_#10B981]' />
+          <div className='w-[2px] sm:h-72 h-36 bg-gradient-to-b from-emerald-400 via-violet-500/60 to-transparent mt-1' />
         </div>
 
         <div className='pointer-events-auto max-w-2xl'>
-          {/* Clean editorial eyebrow without pill badge */}
+          {/* Clean editorial eyebrow */}
           <motion.p
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className='text-[11px] sm:text-xs font-mono font-semibold tracking-[0.2em] uppercase text-pink-600 mb-2'
+            className='text-[11px] sm:text-xs font-mono font-semibold tracking-[0.22em] uppercase text-emerald-400 mb-2.5'
           >
             {personalInfo.eyebrow}
           </motion.p>
@@ -37,9 +37,9 @@ const Hero = () => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className='text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12]'
+            className='text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12]'
           >
-            Hi, I&apos;m <span className='text-emerald-gradient'>Kunal</span>. Building intelligent systems.
+            Hi, I&apos;m <span className='text-brand-gradient drop-shadow-[0_0_24px_rgba(16,185,129,0.25)]'>Kunal</span>. Building intelligent systems.
           </motion.h1>
 
           {/* Supporting Statement */}
@@ -47,7 +47,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.16 }}
-            className='text-slate-600 text-sm sm:text-lg mt-4 leading-relaxed max-w-xl'
+            className='text-slate-300 text-sm sm:text-lg mt-4 leading-relaxed max-w-xl'
           >
             {personalInfo.supportingCopy}
           </motion.p>
@@ -61,7 +61,7 @@ const Hero = () => {
           >
             <Link
               to='/work'
-              className='px-6 py-3 rounded-full bg-pink-600 hover:bg-pink-700 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-pink-sm hover:scale-[1.02] transition-all'
+              className='px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs sm:text-sm flex items-center gap-2 shadow-emerald-sm hover:scale-[1.02] transition-all'
             >
               <Code2 className='w-4 h-4' />
               <span>Explore My Work</span>
@@ -70,9 +70,9 @@ const Hero = () => {
 
             <Link
               to='/engineering'
-              className='px-6 py-3 rounded-full bg-white hover:bg-violet-50 text-slate-800 font-semibold text-xs sm:text-sm flex items-center gap-2 border border-slate-200 hover:border-violet-300 shadow-sm transition-all'
+              className='px-6 py-3 rounded-full bg-[#121524]/90 hover:bg-[#191E33] text-white font-semibold text-xs sm:text-sm flex items-center gap-2 border border-white/15 hover:border-violet-400/50 backdrop-blur-md transition-all'
             >
-              <Network className='w-4 h-4 text-violet-600' />
+              <Network className='w-4 h-4 text-violet-400' />
               <span>View Engineering</span>
             </Link>
 
@@ -80,7 +80,7 @@ const Hero = () => {
               href={personalInfo.github}
               target='_blank'
               rel='noopener noreferrer'
-              className='px-4 py-3 rounded-full text-slate-600 hover:text-pink-600 text-xs sm:text-sm font-mono flex items-center gap-2 transition-colors'
+              className='px-4 py-3 rounded-full text-slate-400 hover:text-emerald-300 text-xs sm:text-sm font-mono flex items-center gap-2 transition-colors'
             >
               <GithubIcon className='w-4 h-4' />
               <span>GitHub ↗</span>
@@ -94,8 +94,8 @@ const Hero = () => {
 
       {/* Scroll Down Indicator */}
       <div className='absolute xs:bottom-8 bottom-24 w-full flex justify-center items-center z-10 pointer-events-none'>
-        <a href='#work' className='pointer-events-auto' aria-label='Scroll to work'>
-          <div className='w-[28px] h-[50px] rounded-full border-2 border-pink-300 flex justify-center items-start p-1.5 backdrop-blur-sm bg-white/80 hover:border-violet-500 transition-colors shadow-sm'>
+        <a href='#gallery' className='pointer-events-auto' aria-label='Scroll down'>
+          <div className='w-[28px] h-[50px] rounded-full border-2 border-emerald-400/40 flex justify-center items-start p-1.5 backdrop-blur-sm bg-black/40 hover:border-emerald-400 transition-colors'>
             <motion.div
               animate={{
                 y: [0, 18, 0],
@@ -105,7 +105,7 @@ const Hero = () => {
                 repeat: Infinity,
                 repeatType: "loop",
               }}
-              className='w-2 h-2 rounded-full bg-pink-600 mb-1'
+              className='w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10B981] mb-1'
             />
           </div>
         </a>

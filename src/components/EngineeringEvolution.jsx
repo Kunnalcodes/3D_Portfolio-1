@@ -4,7 +4,7 @@ import { evolutionPhases } from "../constants";
 
 const EngineeringEvolution = () => {
   return (
-    <section className='max-w-7xl mx-auto px-6 sm:px-12 py-24 relative z-10'>
+    <section id='evolution' className='max-w-7xl mx-auto px-6 sm:px-12 py-24 relative z-10'>
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
@@ -13,26 +13,26 @@ const EngineeringEvolution = () => {
         transition={{ duration: 0.5 }}
         className='max-w-3xl mb-14'
       >
-        <p className='text-[11px] font-mono text-pink-600 font-semibold uppercase tracking-[0.2em] mb-2.5'>
+        <p className='text-[11px] font-mono text-violet-400 font-semibold uppercase tracking-[0.22em] mb-2.5'>
           Capability Progression
         </p>
-        <h2 className='text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight'>
-          How I started building <span className='text-pink-400'>→</span> <span className='text-brand-gradient'>how I build now</span>.
+        <h2 className='text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight'>
+          How I started building <span className='text-slate-500'>→</span> <span className='text-brand-gradient'>how I build now</span>.
         </h2>
-        <p className='text-slate-600 text-base sm:text-lg mt-4 leading-relaxed'>
+        <p className='text-slate-400 text-base sm:text-lg mt-4 leading-relaxed'>
           A progressive expansion of engineering depth from frontend interfaces to distributed application layers, generative AI services, security validation, and production resilience.
         </p>
       </motion.div>
 
       {/* Animated Progression Rail */}
       <div className='hidden lg:block relative mb-6 px-4'>
-        <div className='h-[2px] w-full bg-violet-100 rounded-full overflow-hidden'>
+        <div className='h-[2px] w-full bg-white/10 rounded-full overflow-hidden'>
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 1.0, ease: "easeOut" }}
-            className='h-full w-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 origin-left'
+            className='h-full w-full bg-gradient-to-r from-emerald-400 via-teal-400 to-violet-500 origin-left'
           />
         </div>
       </div>
@@ -52,35 +52,35 @@ const EngineeringEvolution = () => {
               delay: index * 0.11,
             }}
             whileHover={{ y: -5 }}
-            className='relative p-6 rounded-2xl obsidian-card border border-slate-200/80 hover:border-violet-300 transition-colors flex flex-col justify-between group'
+            className='relative p-6 rounded-2xl obsidian-card border border-white/10 hover:border-emerald-400/50 transition-colors flex flex-col justify-between group'
           >
             <div>
               <div className='flex items-center justify-between mb-4'>
                 <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600' />
-                  <span className='text-xs font-mono font-semibold text-violet-700'>
+                  <span className='w-2 h-2 rounded-full bg-gradient-to-r from-emerald-400 to-violet-500' />
+                  <span className='text-xs font-mono font-semibold text-emerald-400'>
                     {phase.phase}
                   </span>
                 </div>
-                <span className='text-xs font-mono text-slate-400 group-hover:text-pink-600 transition-colors'>
+                <span className='text-xs font-mono text-slate-500 group-hover:text-violet-400 transition-colors'>
                   0{index + 1}/06
                 </span>
               </div>
 
-              <h3 className='text-xl font-bold text-slate-900 mb-2 group-hover:text-pink-600 transition-colors'>
+              <h3 className='text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors'>
                 {phase.title}
               </h3>
 
-              <p className='text-slate-600 text-xs sm:text-sm leading-relaxed mb-5'>
+              <p className='text-slate-400 text-xs sm:text-sm leading-relaxed mb-5'>
                 {phase.focus}
               </p>
             </div>
 
-            <div className='pt-4 border-t border-slate-100 flex flex-wrap gap-1.5'>
+            <div className='pt-4 border-t border-white/10 flex flex-wrap gap-1.5'>
               {phase.technologies.map((t) => (
                 <span
                   key={t}
-                  className='text-[11px] font-mono px-2.5 py-0.5 rounded bg-violet-50/80 text-violet-800 border border-violet-100'
+                  className='text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#141828] text-slate-300 border border-white/10'
                 >
                   {t}
                 </span>

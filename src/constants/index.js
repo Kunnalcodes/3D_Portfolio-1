@@ -75,7 +75,7 @@ export const capabilities = [
     description: "Building complete products from responsive interfaces to APIs, authentication, databases and production workflows.",
     skills: ["React", "Next.js", "Node.js", "Express", "Python", "REST APIs", "PostgreSQL", "MongoDB", "Prisma"],
     details: "Focusing on clean component architecture, strict type contracts, deterministic state management, and resilient backend service design.",
-    color: "violet",
+    color: "emerald",
   },
   {
     number: "02",
@@ -85,7 +85,7 @@ export const capabilities = [
     description: "Integrating intelligence into software through AI services, tool calling, contextual systems and automation.",
     skills: ["Generative AI", "AI APIs", "Agents", "RAG", "MCP (Model Context Protocol)", "Embeddings", "Hugging Face", "Ollama"],
     details: "Decoupling long-running AI workloads via async workers, implementing structured output parsing, and managing context pipelines.",
-    color: "violet",
+    color: "emerald",
   },
   {
     number: "03",
@@ -105,7 +105,7 @@ export const capabilities = [
     description: "Designing software with security, validation and resilience as part of the engineering process.",
     skills: ["Application Security", "VAPT Concepts", "Secure APIs", "Authentication / RBAC", "Security Headers / CSP", "Evidence Validation"],
     details: "Treating security as a primary architectural requirement: strict input boundaries, CORS policy enforcement, and audit logs.",
-    color: "violet",
+    color: "emerald",
   },
 ];
 

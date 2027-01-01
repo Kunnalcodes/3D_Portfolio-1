@@ -24,7 +24,7 @@ const ScrollProgressBar = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className='fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 origin-left z-[60] pointer-events-none'
+      className='fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-emerald-400 via-teal-400 to-violet-500 origin-left z-[60] pointer-events-none shadow-[0_0_10px_rgba(16,185,129,0.5)]'
     />
   );
 };
@@ -34,7 +34,7 @@ const App = () => {
     <BrowserRouter>
       <ScrollToTop />
       <ScrollProgressBar />
-      <div className='relative z-0 bg-[#FFFDFD] text-slate-900 min-h-screen flex flex-col justify-between selection:bg-pink-200/70 selection:text-pink-900'>
+      <div className='relative z-0 bg-[#08090E] text-[#F1F5F9] min-h-screen flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-200'>
         <Navbar />
         <main className='flex-grow'>
           <Routes>

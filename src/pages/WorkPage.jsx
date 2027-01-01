@@ -3,7 +3,7 @@ import { SelectedWork } from "../components";
 
 const WorkPage = () => {
   return (
-    <div className='relative z-0 bg-[#FFFDFD] min-h-screen pt-12 pb-20'>
+    <div className='relative z-0 bg-[#08090E] min-h-screen pt-12 pb-20'>
       <SelectedWork />
     </div>
   );
