@@ -115,16 +115,40 @@ const ExperiencePage = () => {
                   delay: idx * 0.08,
                 }}
                 whileHover={{ y: -4 }}
-                className='p-6 rounded-2xl obsidian-card border border-white/10 hover:border-emerald-400/40 transition-colors flex flex-col justify-between space-y-4'
+                className={`p-6 rounded-2xl obsidian-card border border-white/10 hover:border-emerald-400/40 transition-colors flex flex-col justify-between space-y-4 ${
+                  item.images?.length ? "md:col-span-2 lg:col-span-3" : ""
+                }`}
               >
                 <div>
-                  <span className='text-[11px] font-mono font-semibold text-emerald-400 uppercase tracking-wider block mb-2'>
-                    {item.type}
-                  </span>
+                  <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2'>
+                    <span className='text-[11px] font-mono font-semibold text-emerald-400 uppercase tracking-wider'>
+                      {item.type}
+                    </span>
+                    {item.date && (
+                      <span className='text-xs font-mono text-slate-400'>{item.date}</span>
+                    )}
+                  </div>
                   <h3 className='text-base font-bold text-white'>{item.title}</h3>
                   <p className='text-xs font-mono text-violet-400 mt-1'>{item.issuer}</p>
                   <p className='text-xs text-slate-300 mt-3 leading-relaxed'>{item.details}</p>
                 </div>
+                {item.images?.length > 0 && (
+                  <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2'>
+                    {item.images.map((img) => (
+                      <div
+                        key={img.src}
+                        className='rounded-xl overflow-hidden border border-white/10 bg-[#06070B] aspect-[16/10]'
+                      >
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          loading='lazy'
+                          className='w-full h-full object-cover object-top'
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </motion.div>
             ))}
           </div>

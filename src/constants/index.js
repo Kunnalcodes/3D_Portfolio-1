@@ -52,7 +52,7 @@ export const personalInfo = {
   roleAtCompany: "Full-Stack Developer",
   status: "Open to High-Impact Software & AI Engineering Roles",
   github: "https://github.com/Kunnalcodes",
-  linkedin: "https://www.linkedin.com/in/kunal-sharma-tech/",
+  linkedin: "https://www.linkedin.com/in/kunalsharma33",
 };
 
 // Global Navigation
@@ -637,8 +637,19 @@ export const achievements = [
   {
     title: "ISTE Best Student Award (2026)",
     issuer: "Indian Society for Technical Education (ISTE)",
+    date: "18–19 September 2026",
     details: "Recognized at the ISTE Student Convention 2026 hosted by Model Institute of Engineering and Technology (MIET), Jammu.",
     type: "Award",
+    images: [
+      {
+        src: "/achievements/iste-award-2026.jpg",
+        alt: "Kunal Sharma receiving the ISTE Best Student Award 2026 certificate and trophy at MIET Jammu",
+      },
+      {
+        src: "/achievements/iste-convention-2026.jpg",
+        alt: "Group photo of awardees at the ISTE Student Convention 2026 at MIET Jammu",
+      },
+    ],
   },
   {
     title: "Hackathon Organizer & Student Coordinator",
