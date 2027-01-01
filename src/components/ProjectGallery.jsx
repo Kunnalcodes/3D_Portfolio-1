@@ -53,7 +53,7 @@ const galleryItems = [
     description: "Unified sports analytics hub aggregating live match streams, tournament telemetry, and player performance charts with sub-100ms response.",
     image: TracklaneWeb,
     liveUrl: "https://tracklane.vercel.app/",
-    githubUrl: "https://github.com/Kunalconnects/TrackLane",
+    githubUrl: "https://github.com/Kunnalcodes/TrackLane",
     isLive: true,
     tags: ["Python", "Pandas", "React", "MongoDB", "Sports API"],
   },
@@ -65,7 +65,7 @@ const galleryItems = [
     description: "Automated vulnerability scanner that validates proof before generating conclusions, eliminating speculative false positives.",
     image: SchoolManagement,
     liveUrl: null,
-    githubUrl: "https://github.com/Kunalconnects",
+    githubUrl: "https://github.com/Kunnalcodes",
     isLive: false,
     tags: ["AppSec", "VAPT", "TLS Probing", "Security Automation"],
   },
@@ -103,9 +103,9 @@ const ProjectGallery = () => {
   const filteredItems = activeTab === "All"
     ? galleryItems
     : galleryItems.filter((item) => {
-        if (activeTab === "Live Production") return item.isLive;
-        return item.category === activeTab;
-      });
+      if (activeTab === "Live Production") return item.isLive;
+      return item.category === activeTab;
+    });
 
   const handleOpenCaseStudy = (item) => {
     const matched = featuredProjects.find((p) => p.id === item.id) || {
@@ -146,11 +146,10 @@ const ProjectGallery = () => {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all ${
-                activeTab === tab
+              className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all ${activeTab === tab
                   ? "bg-pink-600 text-white shadow-pink-sm"
                   : "bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-pink-200"
-              }`}
+                }`}
             >
               {tab}
             </button>

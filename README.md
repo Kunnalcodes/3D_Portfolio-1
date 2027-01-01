@@ -33,7 +33,7 @@ A futuristic, high-performance, and visually immersive 3D developer portfolio an
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/Kunalconnects/3D_Portfolio.git
+git clone https://github.com/Kunnalcodes/3D_Portfolio.git
 cd 3D_Portfolio
 ```
 
@@ -86,6 +86,6 @@ This project is fully configured for zero-configuration deployment to [Render](h
 ## 👤 Author
 
 **Kunal Sharma**
-- GitHub: [@Kunalconnects](https://github.com/Kunalconnects)
+- GitHub: [@Kunalconnects](https://github.com/Kunnalcodes)
 - LinkedIn: [Kunal Sharma](https://www.linkedin.com/in/kunal-sharma-tech/)
 - Email: [kunaldigitalconnect@gmail.com](mailto:kunaldigitalconnect@gmail.com)

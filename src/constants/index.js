@@ -51,7 +51,7 @@ export const personalInfo = {
   company: "Thread Security",
   roleAtCompany: "Full-Stack Developer",
   status: "Open to High-Impact Software & AI Engineering Roles",
-  github: "https://github.com/Kunalconnects",
+  github: "https://github.com/Kunnalcodes",
   linkedin: "https://www.linkedin.com/in/kunal-sharma-tech/",
 };
 
@@ -276,7 +276,7 @@ export const featuredProjects = [
     ],
     outcome: "Eliminated speculative false-positives and generated actionable, reproducible vulnerability dossiers for web developers and security auditors.",
     futureArchitecture: "Planned worker-oriented architecture utilizing Redis/BullMQ task queues for high-concurrency batch domain scanning (in progress).",
-    githubUrl: "https://github.com/Kunalconnects",
+    githubUrl: "https://github.com/Kunnalcodes",
     liveUrl: null,
   },
   {
@@ -317,7 +317,7 @@ export const featuredProjects = [
       "Per-user rate limiting and concurrency throttling on benchmark jobs.",
     ],
     outcome: "Achieved deterministic LLM benchmark execution with zero client-side timeouts and comparative cost/latency analytics.",
-    githubUrl: "https://github.com/Kunalconnects",
+    githubUrl: "https://github.com/Kunnalcodes",
     liveUrl: null,
   },
   {
@@ -337,7 +337,7 @@ export const featuredProjects = [
       "Designed a responsive React interface featuring player performance charts and match timeline comparisons.",
     ],
     outcome: "Delivered sub-100ms dashboard response times for live sporting statistics with automatic data reconciliation.",
-    githubUrl: "https://github.com/Kunalconnects/TrackLane",
+    githubUrl: "https://github.com/Kunnalcodes/TrackLane",
     liveUrl: "https://tracklane.vercel.app",
   },
   {
@@ -366,7 +366,7 @@ export const featuredProjects = [
       "Designed a modular course progression schema tracking milestone completions with atomic updates.",
     ],
     outcome: "Unified educational delivery across hundreds of technical learners while enforcing strict institutional governance and role separation.",
-    githubUrl: "https://github.com/Kunalconnects",
+    githubUrl: "https://github.com/Kunnalcodes",
     liveUrl: "https://authentic.threadsecurity.org/",
   },
   {
@@ -385,7 +385,7 @@ export const featuredProjects = [
       "Built analytical chart summaries calculating net margins and overdue payment flags.",
     ],
     outcome: "Reliable SaaS foundation enabling multi-staff transaction entry with immediate administrative oversight.",
-    githubUrl: "https://github.com/Kunalconnects",
+    githubUrl: "https://github.com/Kunnalcodes",
     liveUrl: null,
   },
 ];
@@ -399,7 +399,7 @@ export const moreProjects = [
     description: "Official online presence and services portal for Thread Security with OAuth flows, Google Cloud integrations, and booking automation.",
     tech: ["React", "GCP", "Google APIs", "OAuth 2.0", "Express"],
     live: "https://threadsecurity.in/",
-    github: "https://github.com/Kunalconnects",
+    github: "https://github.com/Kunnalcodes",
   },
   {
     name: "ThreatSuite",
@@ -407,7 +407,7 @@ export const moreProjects = [
     architecture: "Modular CLI & API Scanner",
     description: "Automated vulnerability scanner evaluating web assets for common misconfigurations, exposed credentials, and SSL weaknesses.",
     tech: ["Python", "Requests", "Security Automation", "JSON Reporting"],
-    github: "https://github.com/Kunalconnects",
+    github: "https://github.com/Kunnalcodes",
   },
   {
     name: "AI Chatbot Service",
@@ -415,7 +415,7 @@ export const moreProjects = [
     architecture: "Microservice / Tool-Calling API",
     description: "Conversational AI service integrating Gemini with Model Context Protocol (MCP) for context-aware customer queries.",
     tech: ["Node.js", "Gemini API", "MCP", "Express", "SSE Streams"],
-    github: "https://github.com/Kunalconnects",
+    github: "https://github.com/Kunnalcodes",
   },
   {
     name: "LEARNSCAPE",
@@ -423,7 +423,7 @@ export const moreProjects = [
     architecture: "Modular Web Application",
     description: "Interactive learning platform with real-time code sandboxing, interactive quizzes, and progress analytics.",
     tech: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/Kunalconnects",
+    github: "https://github.com/Kunnalcodes",
   },
   {
     name: "3D React Engineering Portfolio",
@@ -431,7 +431,7 @@ export const moreProjects = [
     architecture: "Client-Side WebGL / R3F",
     description: "Interactive 3D developer portfolio utilizing React Three Fiber, custom shaders, and physics-driven orbital controls.",
     tech: ["React", "Three.js", "React Three Fiber", "Framer Motion", "Tailwind CSS"],
-    github: "https://github.com/Kunalconnects/3D_Portfolio",
+    github: "https://github.com/Kunnalcodes/3D_Portfolio",
   },
   {
     name: "F1 Race Hub & Clone",
@@ -439,7 +439,7 @@ export const moreProjects = [
     architecture: "API-Driven Client Application",
     description: "Formula 1 telemetry dashboard displaying live race schedules, circuit specs, and driver championship standings.",
     tech: ["React", "REST APIs", "Tailwind CSS", "JavaScript"],
-    github: "https://github.com/Kunalconnects",
+    github: "https://github.com/Kunnalcodes",
   },
   {
     name: "TATA Sales & Inventory System",
@@ -447,7 +447,7 @@ export const moreProjects = [
     architecture: "Java Desktop CRUD + JDBC",
     description: "Enterprise desktop inventory and sales management application built with Java Swing and MySQL database persistence.",
     tech: ["Java", "Swing", "JDBC", "MySQL", "OOP"],
-    github: "https://github.com/Kunalconnects",
+    github: "https://github.com/Kunnalcodes",
   },
   {
     name: "IPL 2024 Analytics Suite",
@@ -455,7 +455,7 @@ export const moreProjects = [
     architecture: "Jupyter / Pandas Data Pipeline",
     description: "Exploratory data analysis of ball-by-ball tournament records uncovering strike rate matrices and venue win factors.",
     tech: ["Python", "Pandas", "NumPy", "Matplotlib"],
-    github: "https://github.com/Kunalconnects",
+    github: "https://github.com/Kunnalcodes",
   },
   {
     name: "Smartphone Market Analysis",
@@ -463,7 +463,7 @@ export const moreProjects = [
     architecture: "Statistical EDA Pipeline",
     description: "Data-driven pricing, consumer feature valuation, and market trend analysis across 2024 smartphone releases.",
     tech: ["Python", "Pandas", "Seaborn", "Data Science"],
-    github: "https://github.com/Kunalconnects",
+    github: "https://github.com/Kunnalcodes",
   },
   {
     name: "Motordiem",
@@ -471,7 +471,7 @@ export const moreProjects = [
     architecture: "Web-Based Booking Platform",
     description: "Vehicle rental platform with interactive vehicle spec sheets, dynamic pricing calculator, and booking workflows.",
     tech: ["JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
-    github: "https://github.com/Kunalconnects/Motordiem-",
+    github: "https://github.com/Kunnalcodes/Motordiem-",
   },
 ];
 
