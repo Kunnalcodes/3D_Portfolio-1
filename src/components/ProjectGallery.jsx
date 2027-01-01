@@ -1,19 +1,17 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Tilt from "react-parallax-tilt";
-import { featuredProjects, moreProjects } from "../constants";
+import { featuredProjects } from "../constants";
 import { TracklaneWeb, carrent, SchoolManagement, TrackLane } from "../assets";
-import { ArrowUpRight, ExternalLink, Globe, Layers, Sparkles, Eye, ShieldCheck, Cpu } from "lucide-react";
+import { ArrowUpRight, Globe, Eye } from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import ProjectCaseStudyModal from "./ProjectCaseStudyModal";
 
-// Rich Gallery Items with custom previews
 const galleryItems = [
   {
     id: "thread-security",
     title: "Thread Security Platform",
     category: "Live Production",
-    badge: "Live Commercial Platform",
     tagline: "React · Node.js · GCP · OAuth · Gemini",
     description: "Digital cybersecurity services platform with OAuth identity verification, automated booking flows, and Gemini AI chatbot support.",
     image: TrackLane,
@@ -27,7 +25,6 @@ const galleryItems = [
     id: "thread-security-auth",
     title: "Thread Security Authenticity (TS-Auth)",
     category: "Security",
-    badge: "Credential Verification",
     tagline: "Cryptographic Security · MongoDB · REST APIs",
     description: "Live verification portal enabling real-time validation of TS-ID credentials and digital certificates against tamper-proof datastore records.",
     image: SchoolManagement,
@@ -38,9 +35,8 @@ const galleryItems = [
   },
   {
     id: "whitecabz",
-    title: "WhiteCabz — Vehicle & Cab Booking",
+    title: "WhiteCabz: Vehicle & Cab Booking",
     category: "Live Production",
-    badge: "Live Fleet Platform",
     tagline: "React · Node.js · Express · Dynamic Routing",
     description: "Production intercity cab and vehicle booking portal with dynamic fare calculations, fleet spec discovery, and responsive checkout workflows.",
     image: carrent,
@@ -51,9 +47,8 @@ const galleryItems = [
   },
   {
     id: "tracklane",
-    title: "Tracklane — Live Sporting Analytics",
+    title: "Tracklane: Live Sporting Analytics",
     category: "Full-Stack",
-    badge: "Sports Data Engineering",
     tagline: "Python · Pandas · Node.js · React · WebSockets",
     description: "Unified sports analytics hub aggregating live match streams, tournament telemetry, and player performance charts with sub-100ms response.",
     image: TracklaneWeb,
@@ -63,10 +58,9 @@ const galleryItems = [
     tags: ["Python", "Pandas", "React", "MongoDB", "Sports API"],
   },
   {
-    id: "securin",
-    title: "SECURIN — Evidence-Backed Security Scanner",
+    id: "WEBVITALS",
+    title: "Webvitals: Evidence-Backed Security Scanner",
     category: "Security",
-    badge: "Security Scanner",
     tagline: "10 Probing Modules · TLS · Headers · Risk Engine",
     description: "Automated vulnerability scanner that validates proof before generating conclusions, eliminating speculative false positives.",
     image: SchoolManagement,
@@ -74,19 +68,6 @@ const galleryItems = [
     githubUrl: "https://github.com/Kunalconnects",
     isLive: false,
     tags: ["AppSec", "VAPT", "TLS Probing", "Security Automation"],
-  },
-  {
-    id: "apix",
-    title: "APIX — AI Intelligence & Benchmarking",
-    category: "AI & Systems",
-    badge: "AI Distributed System",
-    tagline: "Next.js · BullMQ · Redis · FastAPI · Sentence Transformers",
-    description: "Asynchronous LLM evaluation and benchmarking engine comparing token throughput, latency, and semantic drift across model providers.",
-    image: TracklaneWeb,
-    liveUrl: null,
-    githubUrl: "https://github.com/Kunalconnects",
-    isLive: false,
-    tags: ["Next.js", "Redis", "BullMQ", "FastAPI", "Ollama"],
   },
 ];
 
@@ -99,12 +80,11 @@ const ProjectGallery = () => {
   const filteredItems = activeTab === "All"
     ? galleryItems
     : galleryItems.filter((item) => {
-        if (activeTab === "Live Production") return item.isLive;
-        return item.category === activeTab;
-      });
+      if (activeTab === "Live Production") return item.isLive;
+      return item.category === activeTab;
+    });
 
   const handleOpenCaseStudy = (item) => {
-    // Find corresponding item in featuredProjects if available
     const matched = featuredProjects.find((p) => p.id === item.id) || {
       ...item,
       name: item.title,
@@ -116,18 +96,17 @@ const ProjectGallery = () => {
   };
 
   return (
-    <section id='gallery' className='max-w-7xl mx-auto px-6 sm:px-12 py-20 relative z-10'>
+    <section id='gallery' className='max-w-7xl mx-auto px-6 sm:px-12 py-24 relative z-10'>
       {/* Section Header */}
       <div className='flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12'>
         <div className='max-w-3xl'>
-          <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-semibold uppercase tracking-wider mb-3'>
-            <Sparkles className='w-3.5 h-3.5' />
-            <span>Interactive Showcase</span>
-          </div>
-          <h2 className='text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight'>
+          <p className='text-[11px] font-mono text-emerald-700 font-semibold uppercase tracking-[0.2em] mb-2.5'>
+            Interactive Showcase
+          </p>
+          <h2 className='text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight'>
             Project <span className='text-emerald-gradient'>Gallery</span>.
           </h2>
-          <p className='text-secondary text-base sm:text-lg mt-3 leading-relaxed'>
+          <p className='text-slate-600 text-base sm:text-lg mt-3 leading-relaxed'>
             Visual showcase of live production platforms, verified deployments, and engineering systems with direct launch links.
           </p>
         </div>
@@ -138,11 +117,10 @@ const ProjectGallery = () => {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all ${
-                activeTab === tab
-                  ? "bg-emerald-500 text-black shadow-emerald-sm font-bold"
-                  : "bg-[#0D0F18] border border-white/10 text-gray-400 hover:text-white hover:border-white/20"
-              }`}
+              className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all ${activeTab === tab
+                  ? "bg-pink-600 text-white shadow-pink-sm"
+                  : "bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-pink-200"
+                }`}
             >
               {tab}
             </button>
@@ -160,81 +138,70 @@ const ProjectGallery = () => {
             <motion.div
               layout
               key={item.id}
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
+              exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.3, delay: index * 0.05 }}
               className='h-full'
             >
               <Tilt
-                tiltMaxAngleX={10}
-                tiltMaxAngleY={10}
-                scale={1.02}
+                tiltMaxAngleX={8}
+                tiltMaxAngleY={8}
+                scale={1.015}
                 transitionSpeed={400}
-                className='p-5 rounded-3xl obsidian-card border border-white/10 hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between h-full group shadow-card'
+                className='p-5 rounded-3xl obsidian-card border border-slate-200/80 hover:border-pink-300 transition-all duration-300 flex flex-col justify-between h-full group'
               >
                 <div>
                   {/* Thumbnail Container */}
-                  <div className='relative w-full h-[210px] rounded-2xl overflow-hidden bg-[#06070B] border border-white/5'>
+                  <div className='relative w-full h-[210px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/70'>
                     <img
                       src={item.image}
                       alt={item.title}
-                      className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100'
+                      className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
                     />
-
-                    {/* Gradient Overlay */}
-                    <div className='absolute inset-0 bg-gradient-to-t from-[#0D0F18] via-transparent to-black/30' />
-
-                    {/* Floating Badges */}
-                    <div className='absolute top-3 left-3 right-3 flex items-center justify-between'>
-                      <span className='px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[11px] font-mono text-gray-200'>
-                        {item.badge}
-                      </span>
-
-                      {item.isLive && (
-                        <span className='px-2.5 py-1 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-500/40 text-emerald-300 text-[11px] font-mono font-semibold flex items-center gap-1.5'>
-                          <span className='w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse'></span>
-                          Live
-                        </span>
-                      )}
-                    </div>
+                    <div className='absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent' />
                   </div>
 
                   {/* Card Content */}
                   <div className='mt-5 space-y-2'>
-                    <span className='text-xs font-mono text-emerald-400 font-semibold block'>
-                      {item.tagline}
-                    </span>
-                    <h3 className='text-xl font-bold text-white group-hover:text-emerald-400 transition-colors line-clamp-1'>
+                    <div className='flex items-center justify-between gap-2'>
+                      <span className='text-xs font-mono text-emerald-700 font-semibold block truncate'>
+                        {item.tagline}
+                      </span>
+                      {item.isLive && (
+                        <span className='text-[11px] font-mono text-pink-600 font-semibold shrink-0'>
+                          Live
+                        </span>
+                      )}
+                    </div>
+                    <h3 className='text-xl font-bold text-slate-900 group-hover:text-pink-600 transition-colors line-clamp-1'>
                       {item.title}
                     </h3>
-                    <p className='text-gray-400 text-xs sm:text-sm line-clamp-2 leading-relaxed'>
+                    <p className='text-slate-600 text-xs sm:text-sm line-clamp-2 leading-relaxed'>
                       {item.description}
                     </p>
                   </div>
                 </div>
 
-                {/* Footer Badges & Actions */}
-                <div className='mt-5 pt-4 border-t border-white/10 space-y-4'>
-                  {/* Tech tags */}
+                {/* Footer Tags & Actions */}
+                <div className='mt-5 pt-4 border-t border-slate-100 space-y-4'>
                   <div className='flex flex-wrap gap-1.5'>
                     {item.tags.map((t) => (
                       <span
                         key={t}
-                        className='text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5'
+                        className='text-[11px] font-mono px-2.5 py-0.5 rounded bg-pink-50/70 text-slate-700 border border-pink-100'
                       >
-                        #{t}
+                        {t}
                       </span>
                     ))}
                   </div>
 
-                  {/* Action Buttons */}
                   <div className='flex items-center justify-between gap-2 pt-1'>
                     <button
                       onClick={() => handleOpenCaseStudy(item)}
-                      className='inline-flex items-center gap-1.5 text-xs font-mono text-gray-300 hover:text-white transition-colors'
+                      className='inline-flex items-center gap-1.5 text-xs font-mono text-slate-700 hover:text-pink-600 font-semibold transition-colors'
                     >
-                      <Eye className='w-3.5 h-3.5 text-emerald-400' />
+                      <Eye className='w-3.5 h-3.5 text-emerald-600' />
                       <span>Case Study</span>
                     </button>
 
@@ -244,7 +211,7 @@ const ProjectGallery = () => {
                           href={item.githubUrl}
                           target='_blank'
                           rel='noopener noreferrer'
-                          className='p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white border border-white/5 transition-colors'
+                          className='p-2 rounded-lg bg-slate-50 hover:bg-pink-50 text-slate-600 hover:text-pink-600 border border-slate-200 transition-colors'
                           title='GitHub Code'
                         >
                           <GithubIcon className='w-3.5 h-3.5' />
@@ -256,7 +223,7 @@ const ProjectGallery = () => {
                           href={item.liveUrl}
                           target='_blank'
                           rel='noopener noreferrer'
-                          className='px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black font-bold text-xs font-mono flex items-center gap-1 shadow-emerald-sm transition-all'
+                          className='px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs font-mono flex items-center gap-1 shadow-emerald-sm transition-all'
                         >
                           <Globe className='w-3 h-3' />
                           <span>Visit Live</span>

@@ -88,4 +88,4 @@ This project is fully configured for zero-configuration deployment to [Render](h
 **Kunal Sharma**
 - GitHub: [@Kunalconnects](https://github.com/Kunalconnects)
 - LinkedIn: [Kunal Sharma](https://www.linkedin.com/in/kunal-sharma-tech/)
-- Email: [Kunaldigitalconnect@gmail.com](mailto:Kunaldigitalconnect@gmail.com)
+- Email: [kunaldigitalconnect@gmail.com](mailto:kunaldigitalconnect@gmail.com)

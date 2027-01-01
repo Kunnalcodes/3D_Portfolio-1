@@ -1,30 +1,29 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Clock, Calendar, ArrowRight, BookOpen } from "lucide-react";
+import { Clock, Calendar, ArrowRight } from "lucide-react";
 
 const BlogCard = ({ blog, index = 0 }) => {
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className='group relative rounded-3xl glassmorphism border border-white/10 hover:border-[#915eff]/40 p-6 sm:p-7 flex flex-col justify-between card-glow transition-all duration-300'
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.45, delay: index * 0.08 }}
+      className='group relative rounded-3xl obsidian-card border border-slate-200/80 hover:border-pink-300 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300'
     >
       <div>
-        {/* Top Badges */}
+        {/* Top Metadata */}
         <div className='flex items-center justify-between gap-2 mb-4 flex-wrap'>
-          <span className='px-3 py-1 rounded-full text-xs font-semibold bg-[#915eff]/20 text-[#c084fc] border border-[#915eff]/30 flex items-center gap-1.5'>
-            <BookOpen className='w-3 h-3' />
+          <span className='text-xs font-mono font-semibold text-pink-600 uppercase tracking-wider'>
             {blog.category}
           </span>
-          <div className='flex items-center gap-3 text-secondary text-xs'>
+          <div className='flex items-center gap-3 text-slate-500 text-xs'>
             <span className='flex items-center gap-1'>
               <Clock className='w-3.5 h-3.5' />
               {blog.readTime}
             </span>
-            <span>•</span>
+            <span>·</span>
             <span className='flex items-center gap-1'>
               <Calendar className='w-3.5 h-3.5' />
               {blog.date}
@@ -33,34 +32,34 @@ const BlogCard = ({ blog, index = 0 }) => {
         </div>
 
         {/* Title */}
-        <h3 className='text-white font-bold text-lg sm:text-xl group-hover:text-[#915eff] transition-colors line-clamp-2 leading-snug'>
+        <h3 className='text-slate-900 font-bold text-lg sm:text-xl group-hover:text-pink-600 transition-colors line-clamp-2 leading-snug'>
           <Link to={`/blogs/${blog.slug}`}>
             {blog.title}
           </Link>
         </h3>
 
         {/* Summary */}
-        <p className='text-secondary text-sm mt-3 line-clamp-3 leading-relaxed'>
+        <p className='text-slate-600 text-sm mt-3 line-clamp-3 leading-relaxed'>
           {blog.summary}
         </p>
       </div>
 
       {/* Footer Tags & Link */}
-      <div className='mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-4'>
+      <div className='mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-4'>
         <div className='flex flex-wrap gap-1.5 max-w-[70%]'>
           {blog.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className='text-[11px] font-medium text-secondary bg-white/5 px-2 py-0.5 rounded-md'
+              className='text-[11px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md'
             >
-              #{tag}
+              {tag}
             </span>
           ))}
         </div>
 
         <Link
           to={`/blogs/${blog.slug}`}
-          className='flex items-center gap-1 text-sm font-semibold text-[#915eff] group-hover:text-[#ff5ed1] group-hover:translate-x-1 transition-all'
+          className='flex items-center gap-1 text-sm font-semibold text-pink-600 group-hover:text-emerald-700 group-hover:translate-x-1 transition-all'
         >
           <span>Read</span>
           <ArrowRight className='w-4 h-4' />

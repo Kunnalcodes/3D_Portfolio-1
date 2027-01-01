@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Layout, Server, Database, Bot, Cloud, ShieldCheck, ArrowDown, Cpu, Sparkles } from "lucide-react";
+import { Layout, Server, Database, Bot, ShieldCheck, ArrowDown, Cpu } from "lucide-react";
 
 const nodes = [
   {
@@ -9,7 +9,6 @@ const nodes = [
     tech: "React · Next.js · TypeScript · Tailwind",
     role: "State management, optimistic updates, responsive rendering",
     icon: Layout,
-    color: "emerald",
   },
   {
     id: "api",
@@ -17,7 +16,6 @@ const nodes = [
     tech: "Node.js · Express · REST · WebSockets",
     role: "Request routing, OAuth validation, rate limiting, sanitization",
     icon: Server,
-    color: "blue",
   },
   {
     id: "services",
@@ -25,7 +23,6 @@ const nodes = [
     tech: "Domain Services · Modular Monolith · Orchestration",
     role: "Business rule enforcement, authorization middleware, transaction management",
     icon: Cpu,
-    color: "violet",
   },
   {
     id: "database",
@@ -33,7 +30,6 @@ const nodes = [
     tech: "PostgreSQL · MongoDB · Prisma · Redis Cache",
     role: "ACID transactions, document persistence, session caching",
     icon: Database,
-    color: "emerald",
   },
   {
     id: "ai_workers",
@@ -41,7 +37,6 @@ const nodes = [
     tech: "FastAPI · BullMQ · Gemini · Embeddings · Ollama",
     role: "Async queue processing, semantic evaluation, model context invocation",
     icon: Bot,
-    color: "violet",
   },
   {
     id: "cloud_security",
@@ -49,7 +44,6 @@ const nodes = [
     tech: "GCP · Google APIs · CSP · VAPT · TLS · Zero Trust",
     role: "Evidence-backed validation, secure egress, identity boundaries",
     icon: ShieldCheck,
-    color: "emerald",
   },
 ];
 
@@ -58,16 +52,13 @@ const EngineeringVisualizer = () => {
   const [hoveredNode, setHoveredNode] = useState(null);
 
   return (
-    <div className='w-full max-w-lg mx-auto bg-[#0D0F18]/90 border border-white/10 rounded-2xl p-5 shadow-2xl backdrop-blur-md relative overflow-hidden'>
+    <div className='w-full max-w-lg mx-auto bg-white border border-slate-200 rounded-2xl p-5 shadow-card relative overflow-hidden'>
       {/* Top Header */}
-      <div className='flex items-center justify-between pb-3 mb-4 border-b border-white/10'>
-        <div className='flex items-center gap-2'>
-          <span className='w-2 h-2 rounded-full bg-emerald-400 animate-pulse'></span>
-          <span className='text-xs font-mono text-gray-300 font-semibold uppercase tracking-wider'>
-            Live System Topology
-          </span>
-        </div>
-        <span className='text-[10px] font-mono text-gray-500 bg-white/5 px-2 py-0.5 rounded'>
+      <div className='flex items-center justify-between pb-3 mb-4 border-b border-slate-100'>
+        <span className='text-xs font-mono text-slate-800 font-semibold uppercase tracking-wider'>
+          System Topology
+        </span>
+        <span className='text-[10px] font-mono text-pink-600 font-semibold uppercase tracking-wider'>
           Interactive Flow
         </span>
       </div>
@@ -91,41 +82,40 @@ const EngineeringVisualizer = () => {
                 whileHover={{ scale: 1.01 }}
                 className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
                   isSelected || isHovered
-                    ? "bg-[#161B2C] border-emerald-500/50 shadow-emerald-sm"
-                    : "bg-[#101320]/60 border-white/5 hover:border-white/20"
+                    ? "bg-pink-50/70 border-pink-300 shadow-sm"
+                    : "bg-slate-50/70 border-slate-200/70 hover:border-emerald-200"
                 }`}
               >
                 <div className='flex items-center gap-3'>
                   <div
                     className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                       isSelected || isHovered
-                        ? "bg-emerald-500/20 text-emerald-400"
-                        : "bg-white/5 text-gray-400"
+                        ? "bg-pink-600 text-white"
+                        : "bg-white border border-slate-200 text-emerald-600"
                     }`}
                   >
                     <Icon className='w-4 h-4' />
                   </div>
                   <div>
-                    <h4 className='text-xs sm:text-sm font-semibold text-white tracking-wide flex items-center gap-1.5'>
+                    <h4 className='text-xs sm:text-sm font-semibold text-slate-900 tracking-wide'>
                       {node.title}
                     </h4>
-                    <p className='text-[11px] font-mono text-gray-400 truncate max-w-[240px] sm:max-w-xs'>
+                    <p className='text-[11px] font-mono text-slate-500 truncate max-w-[240px] sm:max-w-xs'>
                       {node.tech}
                     </p>
                   </div>
                 </div>
 
-                <div className='text-[10px] font-mono text-gray-500'>
+                <div className='text-[10px] font-mono text-slate-400'>
                   0{index + 1}
                 </div>
               </motion.div>
 
-              {/* Connector Arrow (except last) */}
               {index < nodes.length - 1 && (
                 <div className='flex justify-center -my-1 py-0.5'>
                   <ArrowDown
                     className={`w-3.5 h-3.5 transition-colors ${
-                      isSelected || isHovered ? "text-emerald-400" : "text-gray-600"
+                      isSelected || isHovered ? "text-pink-500" : "text-slate-300"
                     }`}
                   />
                 </div>
@@ -140,15 +130,15 @@ const EngineeringVisualizer = () => {
         key={activeNode.id}
         initial={{ opacity: 0, y: 5 }}
         animate={{ opacity: 1, y: 0 }}
-        className='mt-4 p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 text-xs'
+        className='mt-4 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-xs'
       >
         <div className='flex items-center justify-between mb-1'>
-          <span className='font-mono font-semibold text-emerald-400 text-[11px] uppercase tracking-wider'>
-            Layer Responsibility:
+          <span className='font-mono font-semibold text-emerald-800 text-[11px] uppercase tracking-wider'>
+            Layer Responsibility
           </span>
-          <span className='text-[10px] font-mono text-gray-500'>Active Inspection</span>
+          <span className='text-[10px] font-mono text-emerald-700'>Selected</span>
         </div>
-        <p className='text-gray-300 text-[12px] leading-relaxed'>
+        <p className='text-slate-700 text-[12px] leading-relaxed'>
           {activeNode.role}
         </p>
       </motion.div>

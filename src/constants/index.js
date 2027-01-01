@@ -40,13 +40,13 @@ import {
 // Core Identity
 export const personalInfo = {
   name: "Kunal Sharma",
-  title: "AI-Native Software Engineer",
+  title: "Full-Stack & Systems Engineer",
   subtitle: "Full-Stack · AI · Cloud · Security",
-  eyebrow: "AI-NATIVE SOFTWARE ENGINEER",
+  eyebrow: "FULL-STACK & SYSTEMS ENGINEER",
   headline: "Building intelligent systems for the real world.",
   supportingCopy: "Full-stack engineering is my foundation. AI, cloud and security are where I continue to push it.",
   secondaryCopy: "I design and build software where intelligent interfaces, reliable APIs, cloud services and security come together.",
-  email: "Kunaldigitalconnect@gmail.com",
+  email: "kunaldigitalconnect@gmail.com",
   location: "Punjab, India",
   company: "Thread Security",
   roleAtCompany: "Full-Stack Developer",
@@ -211,7 +211,7 @@ export const featuredProjects = [
   },
   {
     id: "whitecabz",
-    title: "WhiteCabz — Fleet & Cab Booking Platform",
+    title: "WhiteCabz: Fleet & Cab Booking Platform",
     label: "Production Live · Full-Stack Web Platform",
     category: "Full-Stack",
     status: "Production Live",
@@ -234,14 +234,14 @@ export const featuredProjects = [
     liveUrl: "https://whitecabz.com/",
   },
   {
-    id: "securin",
-    title: "SECURIN",
+    id: "WEBVITALS",
+    title: "WEBVITALS",
     label: "Deep Case Study · Security Engineering",
     category: "Security",
     status: "Implemented Prototype / Active Development",
     problem: "Traditional automated website vulnerability scanners produce bloated reports with high false-positive rates that developers cannot easily trust or verify.",
     role: "Lead Security & Software Engineer",
-    overview: "An evidence-backed website security analysis platform. Rather than making speculative claims, SECURIN orchestrates 10 distinct security modules, extracts concrete evidentiary telemetry, and applies a transparent validation pipeline before calculating risk.",
+    overview: "An evidence-backed website security analysis platform. Rather than making speculative claims, WEBVITALS orchestrates 10 distinct security modules, extracts concrete evidentiary telemetry, and applies a transparent validation pipeline before calculating risk.",
     principle: "Findings should be backed by evidence before they become security conclusions.",
     technologies: ["Node.js", "Python", "Security Automation", "TLS/DNS Probers", "React", "REST APIs"],
     architectureNodes: [
@@ -543,7 +543,7 @@ export const architecturePatterns = [
     whenToUse: "Heavy, unpredictable or long-running tasks: security vulnerability scans, data scraping, PDF generation, AI benchmarking.",
     problemSolved: "Prevents client HTTP request timeouts and server thread blocking; enables scalable parallel task execution.",
     tradeoffs: "Requires message queue infrastructure (Redis) and stateful job tracking/reconciliation logic.",
-    exampleProject: "APIX Benchmarking Engine & SECURIN Scanner",
+    exampleProject: "APIX Benchmarking Engine & WEBVITALS Scanner",
   },
   {
     id: "ai-services",
@@ -583,7 +583,7 @@ export const architecturePatterns = [
                      |
             [ Event Bus / Cache ]`,
     whenToUse: "High-scale engineering with distinct scaling characteristics per service (e.g. AI workers needing GPUs, web server needing RAM).",
-    problemSolved: "Independent horizontal scaling and fault isolation—a crash in the scan engine does not bring down user authentication.",
+    problemSolved: "Independent horizontal scaling and fault isolation, so a crash in the scan engine does not bring down user authentication.",
     tradeoffs: "Complex distributed tracing, network failure modes, service discovery, and deployment orchestration.",
     exampleProject: "APIX Distributed Architecture",
   },
@@ -680,11 +680,11 @@ export const professionalExperience = [
     role: "Undergraduate Computer Science & Engineering",
     company: "GNA University",
     type: "Education & Research",
-    period: "2022 — Present",
+    period: "2022 to Present",
     description: "Pursuing Bachelor of Technology (B.Tech) in CSE with a focus on Full-Stack, AI, Systems, and Data Structures.",
     responsibilities: [
       "Maintaining an 8.75+ CGPA across core computer science, database management, and software engineering coursework.",
-      "Built multiple real-world systems including Tracklane, WhiteCabz, SECURIN, and C-based low-level persistence engines.",
+      "Built multiple real-world systems including Tracklane, WhiteCabz, WEBVITALS, and C-based low-level persistence engines.",
     ],
   },
 ];
@@ -692,7 +692,7 @@ export const professionalExperience = [
 // Achievements & Honors
 export const achievements = [
   {
-    title: "ISTE Best Student Award — 2026",
+    title: "ISTE Best Student Award (2026)",
     issuer: "Indian Society for Technical Education (ISTE)",
     details: "Recognized at the ISTE Student Convention 2026 hosted by Model Institute of Engineering and Technology (MIET), Jammu.",
     type: "Award",
@@ -744,7 +744,7 @@ export const blogs = [
     date: "Feb 15, 2025",
     author: "Kunal Sharma",
     summary:
-      "A deep dive into building Tracklane — how to ingest third-party sports APIs, manage rate limits with Redis/in-memory caching, and maintain 60 FPS frontend performance in React.",
+      "A deep dive into building Tracklane: how to ingest third-party sports APIs, manage rate limits with Redis/in-memory caching, and maintain 60 FPS frontend performance in React.",
     tags: ["React", "Node.js", "System Design", "MongoDB", "APIs"],
     content: [
       {
@@ -824,7 +824,7 @@ const sportsApiCache = (durationSeconds) => (req, res, next) => {
       },
       {
         type: "paragraph",
-        text: "Sports datasets are notorious for noise — missing match overs, rain-affected DLS adjustments, and retired hurts. Using Pandas, the initial step was crafting robust imputation pipelines and normalizing player rating scales across varied tactical roles.",
+        text: "Sports datasets are notorious for noise, including missing match overs, rain-affected DLS adjustments, and retired hurts. Using Pandas, the initial step was crafting robust imputation pipelines and normalizing player rating scales across varied tactical roles.",
       },
       {
         type: "code",
@@ -860,7 +860,7 @@ def compute_batter_impact(df):
       },
       {
         type: "paragraph",
-        text: "Raw numbers don't persuade people — clean, well-annotated plots do. Creating heatmaps for strike rate by match phase (Powerplay, Middle Overs, Death) revealed that teams prioritizing boundary % in overs 1-6 had a 68% higher win rate.",
+        text: "Raw numbers don't persuade people; clean, well-annotated plots do. Creating heatmaps for strike rate by match phase (Powerplay, Middle Overs, Death) revealed that teams prioritizing boundary % in overs 1-6 had a 68% higher win rate.",
       },
     ],
   },

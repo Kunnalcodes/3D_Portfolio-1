@@ -43,7 +43,7 @@ const Contact = () => {
           from_name: form.name,
           to_name: "Kunal Sharma",
           from_email: form.email,
-          to_email: "Kunaldigitalconnect@gmail.com",
+          to_email: "kunaldigitalconnect@gmail.com",
           message: form.message,
         },
         "rCwUIyEP0jaYTfTF-"

@@ -7,14 +7,10 @@ import {
   ArrowLeft,
   Clock,
   Calendar,
-  User,
   Share2,
   Copy,
   Check,
   BookOpen,
-  ChevronRight,
-  Terminal,
-  Sparkles,
 } from "lucide-react";
 
 const CodeBlock = ({ language, code }) => {
@@ -27,14 +23,9 @@ const CodeBlock = ({ language, code }) => {
   };
 
   return (
-    <div className='my-6 rounded-2xl overflow-hidden border border-white/15 bg-[#08051a] shadow-xl'>
-      <div className='flex items-center justify-between px-4 py-2.5 bg-white/5 border-b border-white/10 text-xs font-mono text-secondary'>
-        <div className='flex items-center gap-2'>
-          <span className='w-3 h-3 rounded-full bg-red-500/80 inline-block'></span>
-          <span className='w-3 h-3 rounded-full bg-yellow-500/80 inline-block'></span>
-          <span className='w-3 h-3 rounded-full bg-green-500/80 inline-block'></span>
-          <span className='ml-2 text-gray-400 font-semibold uppercase'>{language}</span>
-        </div>
+    <div className='my-6 rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 shadow-lg'>
+      <div className='flex items-center justify-between px-4 py-2.5 bg-slate-800/80 border-b border-slate-700 text-xs font-mono text-slate-300'>
+        <span className='font-semibold uppercase text-pink-300'>{language}</span>
         <button
           onClick={handleCopy}
           className='flex items-center gap-1 text-xs hover:text-white transition-colors'
@@ -52,7 +43,7 @@ const CodeBlock = ({ language, code }) => {
           )}
         </button>
       </div>
-      <pre className='p-4 text-xs sm:text-sm font-mono text-gray-200 overflow-x-auto leading-relaxed'>
+      <pre className='p-4 text-xs sm:text-sm font-mono text-slate-100 overflow-x-auto leading-relaxed'>
         <code>{code}</code>
       </pre>
     </div>
@@ -68,17 +59,17 @@ const BlogDetailPage = () => {
 
   if (!blog) {
     return (
-      <div className='relative z-0 bg-primary min-h-screen pt-32 pb-20 flex items-center justify-center'>
+      <div className='relative z-0 bg-[#FFFDFD] min-h-screen pt-32 pb-20 flex items-center justify-center'>
         <StarsCanvas />
-        <div className='text-center p-8 glassmorphism rounded-3xl border border-white/10 max-w-md mx-4 relative z-10'>
-          <BookOpen className='w-12 h-12 text-[#915eff] mx-auto mb-4' />
-          <h2 className='text-2xl font-bold text-white'>Article Not Found</h2>
-          <p className='text-secondary text-sm mt-2'>
-            The blog post you're looking for doesn't exist or has been moved.
+        <div className='text-center p-8 obsidian-card rounded-3xl border border-slate-200 max-w-md mx-4 relative z-10'>
+          <BookOpen className='w-12 h-12 text-pink-600 mx-auto mb-4' />
+          <h2 className='text-2xl font-bold text-slate-900'>Article Not Found</h2>
+          <p className='text-slate-600 text-sm mt-2'>
+            The blog post you&apos;re looking for doesn&apos;t exist or has been moved.
           </p>
           <Link
             to='/blogs'
-            className='mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#915eff] text-white text-sm font-semibold'
+            className='mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-pink-600 text-white text-sm font-semibold'
           >
             <ArrowLeft className='w-4 h-4' />
             <span>Back to All Blogs</span>
@@ -92,11 +83,13 @@ const BlogDetailPage = () => {
 
   const handleShare = () => {
     if (navigator.share) {
-      navigator.share({
-        title: blog.title,
-        text: blog.summary,
-        url: window.location.href,
-      }).catch(() => {});
+      navigator
+        .share({
+          title: blog.title,
+          text: blog.summary,
+          url: window.location.href,
+        })
+        .catch(() => {});
     } else {
       navigator.clipboard.writeText(window.location.href);
       setLinkCopied(true);
@@ -105,7 +98,7 @@ const BlogDetailPage = () => {
   };
 
   return (
-    <div className='relative z-0 bg-primary pt-28 pb-20 min-h-screen'>
+    <div className='relative z-0 bg-[#FFFDFD] pt-28 pb-20 min-h-screen'>
       <StarsCanvas />
 
       <div className='max-w-4xl mx-auto px-6 sm:px-10 relative z-10 space-y-10'>
@@ -113,7 +106,7 @@ const BlogDetailPage = () => {
         <div className='flex items-center justify-between gap-4'>
           <button
             onClick={() => navigate("/blogs")}
-            className='inline-flex items-center gap-2 text-secondary hover:text-white text-xs sm:text-sm font-medium transition-colors'
+            className='inline-flex items-center gap-2 text-slate-600 hover:text-pink-600 text-xs sm:text-sm font-medium transition-colors'
           >
             <ArrowLeft className='w-4 h-4' />
             <span>Back to Blogs</span>
@@ -121,12 +114,12 @@ const BlogDetailPage = () => {
 
           <button
             onClick={handleShare}
-            className='inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-[#915eff] hover:bg-[#915eff]/10 text-xs sm:text-sm text-secondary hover:text-white transition-all'
+            className='inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 hover:border-pink-300 text-xs sm:text-sm text-slate-600 hover:text-pink-600 transition-all'
           >
             {linkCopied ? (
               <>
-                <Check className='w-3.5 h-3.5 text-emerald-400' />
-                <span className='text-emerald-400'>Link Copied</span>
+                <Check className='w-3.5 h-3.5 text-emerald-600' />
+                <span className='text-emerald-700'>Link Copied</span>
               </>
             ) : (
               <>
@@ -142,45 +135,46 @@ const BlogDetailPage = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className='space-y-4 pb-8 border-b border-white/10'
+          className='space-y-4 pb-8 border-b border-slate-200'
         >
           <div className='flex items-center gap-3 flex-wrap'>
-            <span className='px-3.5 py-1 rounded-full text-xs font-bold bg-[#915eff]/20 text-[#c084fc] border border-[#915eff]/40'>
+            <span className='text-xs font-mono font-bold text-pink-600 uppercase tracking-wider'>
               {blog.category}
             </span>
-            <span className='text-xs text-secondary flex items-center gap-1'>
+            <span className='text-slate-300'>·</span>
+            <span className='text-xs text-slate-500 flex items-center gap-1'>
               <Clock className='w-3.5 h-3.5' />
               {blog.readTime}
             </span>
-            <span>•</span>
-            <span className='text-xs text-secondary flex items-center gap-1'>
+            <span className='text-slate-300'>·</span>
+            <span className='text-xs text-slate-500 flex items-center gap-1'>
               <Calendar className='w-3.5 h-3.5' />
               {blog.date}
             </span>
           </div>
 
-          <h1 className='text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight'>
+          <h1 className='text-3xl sm:text-5xl font-black text-slate-900 leading-tight tracking-tight'>
             {blog.title}
           </h1>
 
-          {/* Author info pill */}
+          {/* Author info */}
           <div className='flex items-center gap-3 pt-2'>
-            <div className='w-10 h-10 rounded-full bg-gradient-to-tr from-[#915eff] to-[#ff5ed1] p-[2px]'>
-              <div className='w-full h-full bg-[#100d25] rounded-full flex items-center justify-center text-white font-bold text-sm'>
+            <div className='w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-emerald-500 p-[2px]'>
+              <div className='w-full h-full bg-white rounded-full flex items-center justify-center text-slate-900 font-bold text-sm'>
                 KS
               </div>
             </div>
             <div>
-              <p className='text-sm font-semibold text-white'>{blog.author}</p>
-              <p className='text-xs text-secondary'>Computer Science & Full Stack Developer</p>
+              <p className='text-sm font-semibold text-slate-900'>{blog.author}</p>
+              <p className='text-xs text-slate-500'>Computer Science &amp; Full Stack Developer</p>
             </div>
           </div>
         </motion.header>
 
         {/* Summary Callout */}
-        <div className='p-6 rounded-2xl glassmorphism border-l-4 border-l-[#915eff] border-y border-r border-white/10'>
-          <p className='text-base sm:text-lg text-gray-200 italic font-medium leading-relaxed'>
-            "{blog.summary}"
+        <div className='p-6 rounded-2xl bg-pink-50/60 border-l-4 border-l-pink-500 border-y border-r border-pink-100'>
+          <p className='text-base sm:text-lg text-slate-700 italic font-medium leading-relaxed'>
+            &ldquo;{blog.summary}&rdquo;
           </p>
         </div>
 
@@ -189,12 +183,12 @@ const BlogDetailPage = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className='space-y-6 text-gray-300 leading-relaxed text-base sm:text-lg'
+          className='space-y-6 text-slate-700 leading-relaxed text-base sm:text-lg'
         >
           {blog.content.map((block, idx) => {
             if (block.type === "paragraph") {
               return (
-                <p key={idx} className='leading-relaxed text-gray-300'>
+                <p key={idx} className='leading-relaxed text-slate-700'>
                   {block.text}
                 </p>
               );
@@ -203,7 +197,7 @@ const BlogDetailPage = () => {
               return (
                 <h2
                   key={idx}
-                  className='text-2xl sm:text-3xl font-bold text-white pt-6 pb-2 text-[#915eff]'
+                  className='text-2xl sm:text-3xl font-bold pt-6 pb-2 text-pink-700'
                 >
                   {block.text}
                 </h2>
@@ -222,8 +216,8 @@ const BlogDetailPage = () => {
               return (
                 <ul key={idx} className='space-y-2.5 my-4 pl-2'>
                   {block.items.map((item, itemIdx) => (
-                    <li key={itemIdx} className='flex items-start gap-3 text-base text-gray-200'>
-                      <span className='w-2 h-2 rounded-full bg-[#915eff] mt-2 shrink-0'></span>
+                    <li key={itemIdx} className='flex items-start gap-3 text-base text-slate-700'>
+                      <span className='w-2 h-2 rounded-full bg-emerald-500 mt-2.5 shrink-0'></span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -235,38 +229,38 @@ const BlogDetailPage = () => {
         </motion.div>
 
         {/* Tags */}
-        <div className='pt-8 border-t border-white/10 flex items-center gap-2 flex-wrap'>
-          <span className='text-xs text-secondary font-semibold uppercase tracking-wider mr-2'>
+        <div className='pt-8 border-t border-slate-200 flex items-center gap-2 flex-wrap'>
+          <span className='text-xs text-slate-500 font-semibold uppercase tracking-wider mr-2'>
             Topics:
           </span>
           {blog.tags.map((tag) => (
             <span
               key={tag}
-              className='px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-secondary font-medium'
+              className='px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-100 text-xs text-emerald-800 font-mono font-medium'
             >
-              #{tag}
+              {tag}
             </span>
           ))}
         </div>
 
         {/* Author Bio Card */}
-        <div className='glassmorphism rounded-3xl p-6 sm:p-8 border border-white/15 flex flex-col sm:flex-row items-center sm:items-start gap-5'>
-          <div className='w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#915eff] to-[#3b82f6] p-[2px] shrink-0'>
-            <div className='w-full h-full bg-[#050816] rounded-[14px] flex items-center justify-center text-white font-black text-xl'>
+        <div className='obsidian-card rounded-3xl p-6 sm:p-8 border border-slate-200 flex flex-col sm:flex-row items-center sm:items-start gap-5'>
+          <div className='w-16 h-16 rounded-2xl bg-gradient-to-tr from-pink-500 to-emerald-500 p-[2px] shrink-0'>
+            <div className='w-full h-full bg-white rounded-[14px] flex items-center justify-center text-slate-900 font-black text-xl'>
               KS
             </div>
           </div>
           <div className='space-y-2 text-center sm:text-left'>
-            <h3 className='text-white font-bold text-lg'>Written by Kunal Sharma</h3>
-            <p className='text-secondary text-xs sm:text-sm leading-relaxed'>
+            <h3 className='text-slate-900 font-bold text-lg'>Written by Kunal Sharma</h3>
+            <p className='text-slate-600 text-xs sm:text-sm leading-relaxed'>
               Computer Science student at GNA University. Building full-stack web products, performance-engineered APIs, and interactive 3D graphics.
             </p>
-            <div className='pt-2 flex items-center justify-center sm:justify-start gap-3'>
+            <div className='pt-2 flex items-center justify-center sm:justify-start gap-4'>
               <a
                 href={personalInfo.github}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='text-xs text-[#915eff] hover:underline font-semibold'
+                className='text-xs text-pink-600 hover:underline font-semibold'
               >
                 GitHub Profile →
               </a>
@@ -274,7 +268,7 @@ const BlogDetailPage = () => {
                 href={personalInfo.linkedin}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='text-xs text-[#3b82f6] hover:underline font-semibold'
+                className='text-xs text-emerald-700 hover:underline font-semibold'
               >
                 LinkedIn →
               </a>
@@ -285,8 +279,8 @@ const BlogDetailPage = () => {
         {/* Related Writeups */}
         {relatedBlogs.length > 0 && (
           <div className='pt-10 space-y-6'>
-            <h3 className='text-2xl font-bold text-white flex items-center gap-2'>
-              <Sparkles className='w-5 h-5 text-[#915eff]' /> More Engineering Writeups
+            <h3 className='text-2xl font-bold text-slate-900'>
+              More Engineering Writeups
             </h3>
             <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
               {relatedBlogs.map((b, i) => (
