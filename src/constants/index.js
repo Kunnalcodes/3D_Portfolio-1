@@ -186,30 +186,6 @@ export const featuredProjects = [
     alternateUrl: "https://threadsecurity.in/",
   },
   {
-    id: "thread-security-auth",
-    title: "Thread Security Authenticity (TS-Auth)",
-    label: "Production Live · Security & Credential Verification",
-    category: "Security",
-    status: "Production Live",
-    problem: "Verifying cryptographic authenticity and tamper-proofing of cybersecurity credentials, student identity badges (TS-ID), and certificates in real time.",
-    role: "Full-Stack & Security Engineer",
-    overview: "A dedicated, live verification portal that allows students, organizations, and employers to instantly verify TS-ID digital certificates and educational credentials against tamper-proof datastore records.",
-    technologies: ["React", "Node.js", "Express", "MongoDB", "Cryptographic Verification", "REST APIs", "Tailwind CSS"],
-    architectureText: "Student / Employer Query → TS-Auth Ingress → Verification Engine → MongoDB Audit Store → Authenticity Dossier",
-    engineeringDecisions: [
-      "Built high-speed identifier lookup algorithms returning instant validation verdicts without exposing internal database schemas.",
-      "Implemented responsive certificate preview layouts optimized for both mobile verifiers and printable documents.",
-      "Engineered rate-limiting and bot-protection to prevent brute-force credential enumeration.",
-    ],
-    securityConsiderations: [
-      "Cryptographic signature verification ensuring certificates cannot be forged or altered.",
-      "Strict CORS policy and automated brute-force request throttling.",
-    ],
-    outcome: "Live in production at authentic.threadsecurity.org, serving as the trusted source of truth for verified cybersecurity credentials.",
-    githubUrl: null,
-    liveUrl: "https://authentic.threadsecurity.org/",
-  },
-  {
     id: "whitecabz",
     title: "WhiteCabz: Fleet & Cab Booking Platform",
     label: "Production Live · Full-Stack Web Platform",
@@ -313,7 +289,6 @@ export const featuredProjects = [
     modules: [
       "Curriculum & Course Management",
       "Student Portfolio & TS-ID Badges",
-      "Cryptographically Verifiable Certificates (Integrated with authentic.threadsecurity.org)",
       "Mentor Review & Feedback Dashboard",
       "Attendance & Live Session Tracking",
       "Broadcasts & Announcement Engine",
@@ -326,7 +301,7 @@ export const featuredProjects = [
     ],
     outcome: "Unified educational delivery across hundreds of technical learners while enforcing strict institutional governance and role separation.",
     githubUrl: "https://github.com/Kunnalcodes",
-    liveUrl: "https://authentic.threadsecurity.org/",
+    liveUrl: null,
   },
   {
     id: "finrise",
@@ -613,7 +588,6 @@ export const professionalExperience = [
     description: "Developing digital security products, web applications, and automated customer-facing platforms.",
     responsibilities: [
       "Building and maintaining full-stack product interfaces with React, Node.js, and Express (threadsecurity.org & threadsecurity.in).",
-      "Architected the Thread Security Authenticity portal (authentic.threadsecurity.org) for cryptographic certificate verification.",
       "Implementing Google Cloud Platform integrations, OAuth 2.0 authentication, and Google APIs.",
       "Integrating AI chatbot features with Gemini and Model Context Protocol (MCP) for intelligent workflow automation.",
       "Ensuring application security, fast load performance, and responsive cross-device reliability.",

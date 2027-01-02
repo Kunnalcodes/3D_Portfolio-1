@@ -4,6 +4,7 @@ import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 import EngineeringVisualizer from "./EngineeringVisualizer";
 import WhatIBuild from "./WhatIBuild";
+import WorkVideoShowcase from "./WorkVideoShowcase";
 import EngineeringEvolution from "./EngineeringEvolution";
 import SelectedWork from "./SelectedWork";
 import ProjectGallery from "./ProjectGallery";
@@ -23,6 +24,7 @@ export {
   ScrollToTop,
   EngineeringVisualizer,
   WhatIBuild,
+  WorkVideoShowcase,
   EngineeringEvolution,
   SelectedWork,
   ProjectGallery,

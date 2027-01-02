@@ -22,18 +22,6 @@ const galleryItems = [
     tags: ["React", "GCP", "OAuth 2.0", "Gemini AI", "Express"],
   },
   {
-    id: "thread-security-auth",
-    title: "Thread Security Authenticity (TS-Auth)",
-    category: "Security",
-    tagline: "Cryptographic Security · MongoDB · REST APIs",
-    description: "Live verification portal enabling real-time validation of TS-ID credentials and digital certificates against tamper-proof datastore records.",
-    image: SchoolManagement,
-    liveUrl: "https://authentic.threadsecurity.org/",
-    githubUrl: null,
-    isLive: true,
-    tags: ["Security", "Cryptographic Verification", "React", "MongoDB"],
-  },
-  {
     id: "whitecabz",
     title: "WhiteCabz: Vehicle & Cab Booking",
     category: "Live Production",

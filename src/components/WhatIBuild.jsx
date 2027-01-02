@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { capabilities } from "../constants";
 import { Layers, Bot, Cloud, ShieldCheck } from "lucide-react";
+import WorkVideoShowcase from "./WorkVideoShowcase";
 
 const getIcon = (id) => {
   switch (id) {
@@ -128,6 +129,9 @@ const WhatIBuild = () => {
           })}
         </div>
       </div>
+
+      {/* Landscape Video Snapshots */}
+      <WorkVideoShowcase />
     </section>
   );
 };
