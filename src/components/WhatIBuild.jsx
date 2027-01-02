@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import { capabilities } from "../constants";
 import { Layers, Bot, Cloud, ShieldCheck } from "lucide-react";
-import EngineeringVisualizer from "./EngineeringVisualizer";
 
 const getIcon = (id) => {
   switch (id) {
@@ -42,7 +41,7 @@ const WhatIBuild = () => {
       </motion.div>
 
       {/* 4 Cards Grid: Converging Story Choreography */}
-      <div className='relative mb-8'>
+      <div className='relative'>
         <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
           {capabilities.map((item, index) => {
             const isViolet = index % 2 === 1;
@@ -128,44 +127,7 @@ const WhatIBuild = () => {
             );
           })}
         </div>
-
-        {/* Vertical story connector leading from the 4 cards into the System Topology */}
-        <div className='hidden md:flex justify-center my-2'>
-          <motion.div
-            initial={{ scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            className='w-[2px] h-14 bg-gradient-to-b from-emerald-400 via-teal-400 to-violet-500 origin-top'
-          />
-        </div>
       </div>
-
-      {/* Live System Topology Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 24, scale: 0.98 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.55 }}
-        className='p-8 sm:p-12 rounded-3xl obsidian-card border border-white/10 relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-10 items-center'
-      >
-        <div className='absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/10 blur-[90px] pointer-events-none' />
-        <div className='lg:col-span-6 space-y-4 relative z-10'>
-          <span className='text-[11px] font-mono text-violet-400 uppercase tracking-[0.22em] font-semibold'>
-            System Architecture Flow
-          </span>
-          <h3 className='text-2xl sm:text-4xl font-extrabold text-white leading-tight'>
-            How the layers <span className='text-brand-gradient'>interact seamlessly</span>.
-          </h3>
-          <p className='text-slate-400 text-sm sm:text-base leading-relaxed'>
-            From client frontend interactions to API gateway sanitization, background AI inference queues, and cloud security policies. Click or hover each layer in the diagram to inspect its exact runtime responsibility.
-          </p>
-        </div>
-
-        <div className='lg:col-span-6 relative z-10'>
-          <EngineeringVisualizer />
-        </div>
-      </motion.div>
     </section>
   );
 };
