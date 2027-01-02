@@ -11,6 +11,8 @@ import {
   Film,
   ShieldCheck,
   Activity,
+  ScanSearch,
+  Car,
 } from "lucide-react";
 
 const videoSnapshots = [
@@ -46,6 +48,38 @@ const videoSnapshots = [
       "Screen walkthrough of the unified sports analytics hub spanning Cricket, Football, and F1 with real-time data feeds, dynamic stat views, and smart insights.",
     tags: ["React", "Node.js", "Python", "Pandas", "Analytics"],
   },
+  {
+    id: "webvitals",
+    index: "03",
+    title: "WebVitals: Evidence-Backed Security Scanner",
+    shortTitle: "WebVitals",
+    category: "Security · Audit Platform",
+    urlLabel: "webvitals.kunnalcodes.com",
+    liveUrl: "https://webvitals.kunnalcodes.com/",
+    src: "/WebVitals.mp4",
+    poster: "/projects/webvitals.png",
+    icon: "scan",
+    accent: "emerald",
+    description:
+      "Live walkthrough of the evidence-backed website security scanner auditing HTTP, TLS, headers, DNS, SEO, and technology stacks without speculative noise.",
+    tags: ["AppSec", "TLS Probing", "VAPT", "Node.js", "React"],
+  },
+  {
+    id: "whitecabz",
+    index: "04",
+    title: "WhiteCabz: Vehicle & Cab Booking",
+    shortTitle: "WhiteCabz",
+    category: "Live Production · Fleet Platform",
+    urlLabel: "whitecabz.com",
+    liveUrl: "https://whitecabz.com/",
+    src: "/Whitecabz.mp4",
+    poster: null,
+    icon: "car",
+    accent: "violet",
+    description:
+      "End-to-end walkthrough of the intercity cab and vehicle booking portal featuring route fare calculation, fleet discovery, and responsive booking flows.",
+    tags: ["React", "Node.js", "Express", "Fleet UI", "Booking"],
+  },
 ];
 
 const formatTime = (seconds) => {
@@ -61,6 +95,10 @@ const getIcon = (type) => {
       return <ShieldCheck className='w-4 h-4 text-emerald-400' />;
     case "activity":
       return <Activity className='w-4 h-4 text-violet-400' />;
+    case "scan":
+      return <ScanSearch className='w-4 h-4 text-emerald-400' />;
+    case "car":
+      return <Car className='w-4 h-4 text-violet-400' />;
     default:
       return <Film className='w-4 h-4 text-emerald-400' />;
   }
@@ -460,7 +498,7 @@ const WorkVideoShowcase = () => {
       </motion.div>
 
       {/* Selector Strip for the Landscape Snapshots */}
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-4 mt-5'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5'>
         {videoSnapshots.map((item, idx) => {
           const isActive = idx === activeIndex;
           const itemIsViolet = item.accent === "violet";
